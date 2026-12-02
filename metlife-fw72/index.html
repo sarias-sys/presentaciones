@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>MetLife · ContratAndo</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(../assets/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(../assets/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(../assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(../assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(../assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+:root {
+  --ink: #0D0B1A; --paper: #F7F6F2; --white: #FFFFFF; --violet: #6C4DFF; --deep: #4A2FE0; --soft: #EEEBFF; --lime: #C6F432;
+  --muted: #5B5870; --muted-d: #C9C4E6; --line: #E4E1DA; --ok: #0E8A5F; --ok-soft: #E3F6EE;
+  --wa-head: #008069; --wa-bg: #EFEAE2; --wa-out: #D9FDD3; --wa-link: #027EB5;
+}
+* { box-sizing: border-box }
+html, body { margin: 0; height: 100%; background: #08070F; overflow: hidden }
+body { font-family: "Plus Jakarta Sans", Arial, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased }
+button { font: inherit; color: inherit; cursor: pointer }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px }
+
+#viewport { position: fixed; inset: 0 0 56px 0; display: grid; place-items: center }
+#stage { width: 1280px; height: 720px; position: relative; transform-origin: center center; flex: none }
+.s { position: absolute; inset: 0; background: var(--paper); border-radius: 6px; overflow: hidden; padding: 56px 72px; display: flex; flex-direction: column; gap: 22px; opacity: 0; visibility: hidden; transition: opacity .35s ease, transform .35s ease; transform: translateX(24px) }
+.s.on { opacity: 1; visibility: visible; transform: none }
+.s.prev { transform: translateX(-24px) }
+.s.dark { background: var(--ink); color: var(--paper) }
+.s.vio { background: var(--violet); color: var(--white) }
+@media (prefers-reduced-motion: reduce) { .s { transition: none; transform: none } }
+
+h1 { font-size: 64px; line-height: 1.02; letter-spacing: -2px; margin: 0; font-weight: 800; text-wrap: balance }
+h2 { font-size: 42px; line-height: 1.08; letter-spacing: -1.2px; margin: 0; font-weight: 800; text-wrap: balance }
+h3 { font-size: 21px; margin: 0; font-weight: 700 }
+p { margin: 0; font-size: 18px; line-height: 1.45 }
+.kick { font-size: 14px; font-weight: 800; letter-spacing: 3px; color: var(--violet); text-transform: uppercase }
+.dark .kick, .vio .kick { color: var(--lime) }
+.step { align-self: flex-start; background: var(--lime); color: var(--ink); font-size: 13px; font-weight: 800; letter-spacing: 1.5px; padding: 5px 14px; border-radius: 999px; text-transform: uppercase }
+.hl { color: var(--violet) } .dark .hl { color: var(--lime) }
+.lead { font-size: 20px; color: var(--muted) } .dark .lead { color: var(--muted-d) } .vio .lead { color: #EEEBFF }
+.tag { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--soft); color: var(--deep) }
+.tag.real { background: var(--ink); color: var(--lime) } .dark .tag.real { background: var(--lime); color: var(--ink) }
+.tag.rec { background: #ECEAE4; color: var(--muted) }
+.row { display: flex; gap: 40px; align-items: center; flex: 1; min-height: 0 }
+.col { display: flex; flex-direction: column; gap: 16px }
+.pts { display: flex; flex-direction: column; gap: 12px }
+.pt { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.4 }
+.pt::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--violet); margin-top: 7px; flex: none }
+.dark .pt::before { background: var(--lime) }
+
+/* pantallas reales */
+.shot { position: relative; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 18px 50px rgba(13, 11, 26, .18); border: 1px solid var(--line); cursor: zoom-in }
+.shot img, .shot video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left }
+.shot .tag { position: absolute; left: 12px; top: 12px }
+.tabs { display: inline-flex; background: #ECEAE4; border-radius: 12px; padding: 4px; gap: 2px; align-self: flex-start }
+.dark .tabs { background: #1E1B2E }
+.tabs button { border: 0; background: none; padding: 7px 14px; border-radius: 9px; font-weight: 700; font-size: 14px; color: var(--muted) }
+.dark .tabs button { color: var(--muted-d) }
+.tabs button.on { background: var(--white); color: var(--deep) }
+.dark .tabs button.on { background: var(--lime); color: var(--ink) }
+.pane[hidden] { display: none !important }
+video.vid { width: 100%; border-radius: 14px; background: #000; display: block; box-shadow: 0 18px 50px rgba(0,0,0,.3) }
+
+/* teléfono */
+.phone { width: 290px; height: 590px; border-radius: 42px; background: #111; padding: 11px; box-shadow: 0 24px 60px rgba(13, 11, 26, .35); flex: none; position: relative }
+.screen { width: 100%; height: 100%; border-radius: 32px; overflow: hidden; background: #fff; color: var(--ink); display: flex; flex-direction: column; position: relative }
+.notch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 84px; height: 22px; background: #111; border-radius: 12px; z-index: 3 }
+.wa-h { background: var(--wa-head); color: #fff; padding: 38px 14px 10px; display: flex; gap: 10px; align-items: center; flex: none }
+.wa-h .av { width: 34px; height: 34px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; font-weight: 800; font-size: 13px }
+.wa-h b { display: block; font-size: 14px } .wa-h span { font-size: 11px; opacity: .85 }
+.chat { flex: 1; background: var(--wa-bg); padding: 12px 10px; display: flex; flex-direction: column; gap: 7px; overflow-y: auto; scroll-behavior: smooth }
+.b { max-width: 86%; background: #fff; border-radius: 10px; padding: 7px 10px 5px; font-size: 12.5px; line-height: 1.38; box-shadow: 0 1px 1px rgba(0,0,0,.08); animation: pop .3s ease }
+.b.me { align-self: flex-end; background: var(--wa-out) }
+.b .t { display: block; text-align: right; font-size: 9.5px; color: #667781; margin-top: 2px }
+.b b.ttl { display: block; margin-bottom: 3px }
+.b .ft { display: block; font-size: 10.5px; color: #667781; margin-top: 4px }
+.b .btnw { display: block; border-top: 1px solid #E9EDEF; margin: 7px -10px -5px; padding: 8px; text-align: center; color: var(--wa-link); font-weight: 700; font-size: 12.5px }
+.b a { color: var(--wa-link); word-break: break-all }
+.sys { align-self: center; background: #FFF3C4; color: #54656F; font-size: 10.5px; border-radius: 8px; padding: 4px 9px; animation: pop .3s ease }
+@keyframes pop { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { .b, .sys { animation: none } }
+.wa-in { background: #F0F2F5; padding: 8px 10px; display: flex; gap: 8px; align-items: center; flex: none }
+.wa-in span { flex: 1; background: #fff; border-radius: 18px; padding: 7px 12px; font-size: 12px; color: #8696A0 }
+.wa-in i { width: 32px; height: 32px; border-radius: 50%; background: var(--wa-head); flex: none }
+
+.timeline { display: flex; flex-direction: column; gap: 6px; flex: 1 }
+.tl { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; padding: 9px 12px; border-radius: 12px; opacity: .38; transition: opacity .25s, background .25s }
+.tl.done { opacity: .75 }
+.tl.cur { opacity: 1; background: var(--white); box-shadow: 0 8px 24px rgba(13, 11, 26, .08) }
+.tl .n { width: 30px; height: 30px; border-radius: 9px; background: var(--soft); color: var(--deep); font-weight: 800; display: grid; place-items: center; font-size: 13px }
+.tl.cur .n { background: var(--violet); color: #fff }
+.tl b { font-size: 15px; display: block } .tl span { font-size: 13px; color: var(--muted) }
+.dark .tl span { color: var(--muted-d) } .dark .tl.cur { background: #24203A; box-shadow: none } .dark .tl .n { background: #2A2250; color: #C9C4E6 } .dark .tl.cur .n { background: var(--lime); color: var(--ink) }
+.ctl { display: flex; gap: 10px; align-items: center }
+.btn { border: 0; border-radius: 12px; padding: 11px 18px; font-weight: 800; font-size: 15px; background: var(--violet); color: #fff }
+.btn.lime { background: var(--lime); color: var(--ink) }
+.btn.ghost { background: #ECEAE4; color: var(--ink) }
+.dark .btn.ghost { background: #1E1B2E; color: var(--paper) }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; gap: 8px }
+
+/* portada */
+.cover { background: radial-gradient(1200px 600px at 85% 30%, #6C4DFF 0%, #2B1A8F 45%, #0D0B1A 100%); color: #fff; justify-content: space-between }
+.cover .mascot { position: absolute; right: 70px; bottom: 40px; width: 330px; filter: drop-shadow(0 30px 40px rgba(0,0,0,.35)) }
+.wm { height: 34px; width: auto; align-self: flex-start }
+
+/* mapa */
+.map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1 }
+.mstep { text-align: left; border: 0; background: var(--white); border-radius: 16px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; box-shadow: 0 6px 18px rgba(13, 11, 26, .06); transition: transform .15s, box-shadow .15s }
+.mstep:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(108, 77, 255, .18) }
+.mstep .n { width: 38px; height: 38px; border-radius: 12px; background: var(--soft); color: var(--deep); font-weight: 800; display: grid; place-items: center; flex: none; font-size: 16px }
+.mstep.key { background: var(--violet); color: #fff } .mstep.key .n { background: var(--lime); color: var(--ink) } .mstep.key span { color: #E8E3FF }
+.mstep b { display: block; font-size: 17px; margin-bottom: 3px } .mstep span { font-size: 14px; color: var(--muted); line-height: 1.4 }
+.mstep .go { margin-left: auto; font-size: 18px; opacity: .5 }
+
+/* cards */
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; flex: 1; max-height: 330px }
+.card { background: var(--white); border-radius: 20px; padding: 28px 26px; display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--line) }
+#s-hoy .card h3 { font-size: 25px } #s-hoy .card p { font-size: 17px } #s-hoy .card .num { font-size: 40px; letter-spacing: -1px; color: var(--violet) }
+.card .num { font-size: 14px; font-weight: 800; color: var(--violet); letter-spacing: 1px }
+.card p { font-size: 15px; color: var(--muted) }
+.say { background: var(--ink); color: var(--paper); border-radius: 16px; padding: 18px 22px; font-size: 18px; line-height: 1.45 }
+.say b { color: var(--lime) }
+
+/* ad y formulario */
+.ig-h { padding: 36px 12px 8px; display: flex; gap: 8px; align-items: center; font-size: 12px; border-bottom: 1px solid #eee }
+.ig-h .av { width: 28px; height: 28px; border-radius: 50%; background: #0090DA; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 10px }
+.ig-h small { display: block; color: #8e8e8e; font-size: 10px }
+.ad-img { height: 250px; background: linear-gradient(160deg, #0090DA 0%, #0061A0 60%, #003B6F 100%); color: #fff; padding: 22px 18px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; position: relative }
+.ad-img b { font-size: 21px; line-height: 1.15 } .ad-img span { font-size: 12px; opacity: .9 }
+.ad-cta { margin: 10px 12px; background: #0095F6; color: #fff; border: 0; border-radius: 8px; padding: 10px; font-weight: 700; font-size: 13px; width: calc(100% - 24px) }
+.ad-txt { padding: 0 12px; font-size: 12px; line-height: 1.4; color: #262626 }
+.mf { padding: 40px 14px 14px; display: flex; flex-direction: column; gap: 9px; flex: 1; background: #fff }
+.mf .fld { border: 1px solid #DBDBDB; border-radius: 8px; padding: 6px 10px; font-size: 12.5px }
+.mf .fld small { display: block; color: #8e8e8e; font-size: 10px }
+.mf .send { margin-top: auto; background: #0095F6; color: #fff; border: 0; border-radius: 8px; padding: 11px; font-weight: 700 }
+.done-s { flex: 1; display: grid; place-items: center; text-align: center; padding: 20px; gap: 10px; align-content: center }
+.done-s i { width: 64px; height: 64px; border-radius: 50%; background: var(--ok-soft); display: grid; place-items: center; font-style: normal; font-size: 30px; color: var(--ok); margin: 0 auto }
+
+/* kanban vivo */
+.kb { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100% }
+.kc { background: #ECEAE4; border-radius: 14px; padding: 10px; min-height: 250px; display: flex; flex-direction: column; gap: 8px; border-top: 3px solid var(--c) }
+.kc h4 { margin: 0; font-size: 13px; display: flex; justify-content: space-between }
+.kcard { background: #fff; border-radius: 10px; padding: 9px 10px; font-size: 12.5px; box-shadow: 0 2px 6px rgba(0,0,0,.05); animation: pop .35s ease }
+.kcard b { display: block } .kcard span { font-size: 11px; color: var(--muted) }
+.kcard .chip { display: inline-block; margin-top: 5px; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--soft); color: var(--deep) }
+.kcard .chip.ok { background: var(--ok-soft); color: var(--ok) }
+.kcard.new { outline: 2px solid var(--violet) }
+
+/* reglas */
+.rule { background: var(--white); border-radius: 18px; padding: 20px 22px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px }
+.rule h3 { display: flex; gap: 10px; align-items: center; font-size: 18px }
+.rule .tag { background: var(--violet); color: #fff }
+.cond { display: flex; gap: 10px; font-size: 14.5px; align-items: center }
+.cond::before { content: "✓"; width: 22px; height: 22px; border-radius: 7px; background: var(--ok-soft); color: var(--ok); display: grid; place-items: center; font-weight: 800; flex: none; font-size: 12px }
+.then { margin-top: 4px; background: var(--soft); color: var(--deep); font-weight: 700; border-radius: 10px; padding: 9px 12px; font-size: 14px }
+
+/* baterías */
+.bats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.bat { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; display: flex; gap: 10px; align-items: center; font-size: 13px; text-align: left }
+.bat .c { font-weight: 800; font-size: 11px; color: var(--muted); width: 26px }
+.bat b { display: block; font-size: 14px } .bat span { color: var(--muted); font-size: 12px }
+.bat.on { border: 2px solid var(--violet); background: var(--soft) }
+.bat.on::after { content: "Para este cargo"; margin-left: auto; font-size: 10.5px; font-weight: 800; color: #fff; background: var(--violet); border-radius: 999px; padding: 2px 8px; white-space: nowrap }
+
+/* prueba en el celular */
+.ev { padding: 40px 14px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; background: #fff }
+.ev .top { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 700 }
+.prog { height: 5px; border-radius: 3px; background: #ECEAE4 } .prog i { display: block; height: 5px; border-radius: 3px; background: var(--violet); transition: width .3s }
+.ev .q { font-size: 16px; font-weight: 700; line-height: 1.35; margin: 6px 0 }
+.opt { border: 1.5px solid #E4E1DA; background: #fff; border-radius: 10px; padding: 9px 11px; font-size: 12.5px; text-align: left; transition: border-color .15s, background .15s }
+.opt:hover { border-color: var(--violet) }
+.opt.sel { border-color: var(--violet); background: var(--soft); font-weight: 700 }
+
+/* resultados */
+.frame { flex: 1; border: 0; border-radius: 14px; background: #fff; width: 100%; box-shadow: 0 18px 50px rgba(0,0,0,.35) }
+
+/* pda */
+table.map2 { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--white); border-radius: 14px; overflow: hidden }
+.map2 th, .map2 td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line) }
+.map2 th { background: var(--soft); color: var(--deep); font-size: 13px }
+.opt2 { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px }
+.opt2.b { border: 2px solid var(--violet) }
+.opt2 .num { font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: var(--violet) }
+.opt2 p { font-size: 15px; color: var(--muted) }
+
+/* cierre */
+.pilot { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+.pil { background: rgba(255,255,255,.12); border-radius: 16px; padding: 18px 20px }
+.pil .k { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: var(--lime); margin-bottom: 6px }
+.pil p { font-size: 16px; color: #fff }
+
+/* barra de control */
+#bar { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); color: #C9C4E6; font-size: 13px }
+#bar button { background: #1E1B2E; border: 0; color: #fff; border-radius: 10px; padding: 8px 12px; font-weight: 700 }
+#bar button:hover { background: #2C2745 }
+#dots { display: flex; gap: 5px; flex: 1; justify-content: center; flex-wrap: wrap }
+#dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; background: #3A3550 }
+#dots button.on { background: var(--lime); width: 24px; border-radius: 5px }
+#count { min-width: 52px; text-align: center; font-variant-numeric: tabular-nums }
+#notes { position: fixed; left: 50%; transform: translateX(-50%); bottom: 64px; width: min(900px, calc(100% - 32px)); background: #1E1B2E; color: #EEEBFF; border-radius: 14px; padding: 14px 18px; font-size: 14px; line-height: 1.5; box-shadow: 0 10px 40px rgba(0,0,0,.5); z-index: 20 }
+#notes b { color: var(--lime); font-size: 11px; letter-spacing: 2px; display: block; margin-bottom: 4px }
+#lb { position: fixed; inset: 0; background: rgba(8,7,15,.88); z-index: 40; display: grid; place-items: center; padding: 24px; cursor: zoom-out }
+#lb[hidden], #notes[hidden] { display: none }
+#lb img { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.6) }
+@media (max-width: 640px) { #bar .hide-s { display: none } }
+@media print {
+  html, body { overflow: visible; background: #fff; height: auto }
+  #bar, #notes, #lb { display: none !important }
+  #viewport { position: static; display: block }
+  #stage { transform: none !important; height: auto }
+  .s { position: relative; opacity: 1; visibility: visible; transform: none; height: 720px; page-break-after: always; border-radius: 0 }
+  @page { size: 1280px 720px; margin: 0 }
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 Portada -->
+<section class="s cover" data-notes="Agradecer el tiempo. La idea: mostrar con su vacante real de Consultor en Protección en Manizales qué vive el candidato y qué ve su equipo en cada paso. Las etiquetas «Pantalla real» son capturas y videos de ContratAndo; «Recreación» son simulaciones con datos de ejemplo.">
+  <img class="wm" src="img/wordmark-white.svg" alt="ContratAndo">
+  <div class="col" style="max-width:760px;gap:20px">
+    <span class="kick">Propuesta para MetLife Colombia</span>
+    <h1>Consultores en Protección, <span style="color:var(--lime)">de la pauta a la entrevista</span></h1>
+    <p class="lead" style="font-size:21px">El recorrido completo de un candidato en ContratAndo: desde que ve el anuncio hasta que su resultado de prueba llega a la ficha que revisa su gerente.</p>
+  </div>
+  <p style="font-size:14px;color:#C9C4E6">ContratAndo by DesarrollAndo · Meta Business Partner · Diciembre de 2026 · Usa ← → para avanzar</p>
+  <img class="mascot" src="img/mascot.webp" alt="">
+</section>
+
+<!-- 2 Hoy -->
+<section class="s" id="s-hoy" data-notes="Validar el flujo que nos compartieron. Preguntas para escuchar: ¿Cuántos consultores necesitan al mes en Manizales? ¿Cuántas llamadas hacen por cada contratado? ¿Cuántos días pasan entre la postulación y el PDA? ¿Cuántos citados no llegan?">
+  <span class="kick">Hoy</span>
+  <h2>Así avanza hoy un candidato a <span class="hl">Consultor en Protección</span></h2>
+  <div class="cards" style="margin-top:8px">
+    <div class="card"><span class="num">01</span><h3>Se postula en el portal</h3><p>Su hoja de vida queda esperando a que alguien la revise.</p></div>
+    <div class="card"><span class="num">02</span><h3>Entrevista telefónica</h3><p>Una persona del equipo llama a cada postulante para filtrarlo.</p></div>
+    <div class="card"><span class="num">03</span><h3>Prueba PDA</h3><p>A quien pasa la llamada se le envía el enlace a mano.</p></div>
+    <div class="card"><span class="num">04</span><h3>Entrevista con el gerente</h3><p>Llegan los que superaron los pasos anteriores.</p></div>
+  </div>
+  <div class="say" style="margin-top:auto">Cada paso depende de que una persona <b>llame, revise o envíe algo</b>. ContratAndo hace ese trabajo por ustedes, día y noche, y les deja la decisión.</div>
+</section>
+
+<!-- 3 Mapa -->
+<section class="s" data-notes="Este es el mapa: cada tarjeta lleva a su diapositiva. Los pasos 7, 8 y 9 (violeta) reemplazan el envío manual del PDA. Lo único que hace una persona de MetLife es la entrevista y la decisión.">
+  <span class="kick">El recorrido completo</span>
+  <h2>Nueve pasos, casi todos <span class="hl">sin que nadie intervenga</span></h2>
+  <p class="lead" style="font-size:16px;margin-top:-8px">Toca un paso para ir directo a él.</p>
+  <div class="map">
+    <button class="mstep" data-go="pauta"><span class="n">1</span><div><b>Ve el anuncio</b><span>Instagram o Facebook, en Manizales.</span></div><span class="go">→</span></button>
+    <button class="mstep" data-go="pauta"><span class="n">2</span><div><b>Se postula</b><span>Formulario de Meta, sin salir de la red.</span></div><span class="go">→</span></button>
+    <button class="mstep" data-go="tablero"><span class="n">3</span><div><b>Llega a «Nuevo»</b><span>En segundos, al tablero de ContratAndo.</span></div><span class="go">→</span></button>
+    <button class="mstep" data-go="whatsapp"><span class="n">4</span><div><b>Recibe la plantilla</b><span>Por WhatsApp, para completar su postulación.</span></div><span class="go">→</span></button>
+    <button class="mstep" data-go="whatsapp"><span class="n">5</span><div><b>Conversa con Alex</b><span>El asistente de texto resuelve sus dudas.</span></div><span class="go">→</span></button>
+    <button class="mstep" data-go="reglas"><span class="n">6</span><div><b>Pasa a «Apto»</b><span>Cumple requisitos y cargó la hoja de vida.</span></div><span class="go">→</span></button>
+    <button class="mstep key" data-go="pruebas"><span class="n">7</span><div><b>Recibe la prueba</b><span>Plantilla con el enlace, sin envío manual.</span></div><span class="go">→</span></button>
+    <button class="mstep key" data-go="celular"><span class="n">8</span><div><b>Presenta la prueba</b><span>Desde el celular, a su ritmo.</span></div><span class="go">→</span></button>
+    <button class="mstep key" data-go="resultados"><span class="n">9</span><div><b>Llega su resultado</b><span>Informe en la ficha y paso a la entrevista.</span></div><span class="go">→</span></button>
+  </div>
+</section>
+
+<!-- 4 Pauta y postulación -->
+<section class="s" id="pauta" data-notes="Toque «Postularme» en el celular para mostrar el formulario instantáneo de Meta y luego «Enviar». La pauta busca a quien no está en portales: vendedores de otros sectores, asesores de servicio, personas con experiencia en cartera. Somos Meta Business Partner.">
+  <span class="step">Pasos 1 y 2 · Pauta y postulación</span>
+  <div class="row">
+    <div class="col" style="flex:1">
+      <h2>El anuncio llega a quien <span class="hl">no está buscando en portales</span></h2>
+      <div class="pts">
+        <div class="pt">Anuncios en Instagram y Facebook para Manizales y su área metropolitana.</div>
+        <div class="pt">El botón abre el formulario de Meta: se postula en un minuto, sin salir de la red.</div>
+        <div class="pt">Sus datos viajan solos a ContratAndo: sin descargar archivos ni copiar hojas de cálculo.</div>
+        <div class="pt">Piezas con su marca, aprobadas por ustedes antes de publicar.</div>
+      </div>
+      <div class="ctl"><span class="tag rec">Recreación interactiva · toque el celular</span><a class="btn ghost" style="font-size:13px;padding:8px 14px" href="https://contratando.desarrollandoando.com/aplicar/ejramm" target="_blank" rel="noopener">Abrir el formulario real de la vacante ↗</a></div>
+    </div>
+    <div class="phone"><div class="screen" id="adPhone"><div class="notch"></div></div></div>
+  </div>
+</section>
+
+<!-- 5 Tablero -->
+<section class="s" id="tablero" data-notes="Pulse «Simular postulación» para ver cómo llega un candidato y cómo las reglas lo mueven solo. Luego abra la pestaña «Pantalla real» o el video: es el tablero real de ContratAndo con una vacante de ejemplo.">
+  <span class="step">Paso 3 · El tablero</span>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px">
+    <h2 style="max-width:720px">En segundos aparece en <span class="hl">«Nuevo»</span>, y las reglas lo mueven solas</h2>
+    <div class="tabs" data-tabs="tb"><button class="on" data-p="tb-sim">Simulación</button><button data-p="tb-real">Pantalla real</button><button data-p="tb-vid">Video real</button></div>
+  </div>
+  <div class="pane" id="tb-sim" style="display:flex;flex-direction:column;gap:14px;flex:1">
+    <div class="kb" id="kb"></div>
+    <div class="ctl"><button class="btn" id="kbGo">Simular postulación</button><button class="btn ghost" id="kbReset">Reiniciar</button><span id="kbMsg" style="font-size:14px;color:var(--muted)"></span></div>
+  </div>
+  <div class="pane" id="tb-real" hidden style="flex:1;min-height:0"><div class="shot" style="height:100%"><img src="img/kanban.jpg" alt="Tablero real de ContratAndo"><span class="tag real">Pantalla real · vacante de ejemplo</span></div></div>
+  <div class="pane" id="tb-vid" hidden style="flex:1;min-height:0;display:flex;justify-content:center"><video class="vid" style="height:100%;width:auto" controls preload="none" poster="../tutorial-contratando/p4.jpg" src="../tutorial-contratando/v4.mp4"></video></div>
+</section>
+
+<!-- 6 WhatsApp -->
+<section class="s dark" id="whatsapp" data-notes="Pulse «Siguiente mensaje» para avanzar la conversación. A la derecha se ve qué pasa en ContratAndo en cada momento. Las plantillas las aprueba Meta antes de usarlas; Alex responde solo con la información de la vacante y pasa a una persona si no sabe algo. La pestaña de video muestra cómo se configura la automatización en la plataforma real.">
+  <span class="step">Pasos 4, 5 y 7 · WhatsApp</span>
+  <div class="row" style="gap:36px;align-items:stretch">
+    <div class="phone" style="align-self:center"><div class="screen">
+      <div class="notch"></div>
+      <div class="wa-h"><div class="av">SE</div><div><b>Selección · MetLife</b><span>Cuenta de empresa</span></div></div>
+      <div class="chat" id="chat"></div>
+      <div class="wa-in"><span>Mensaje</span><i></i></div>
+    </div></div>
+    <div class="col" style="flex:1;min-width:0">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <h2 style="font-size:34px">Lo que vive el candidato, <span class="hl">y lo que pasa por dentro</span></h2>
+      </div>
+      <div class="tabs" data-tabs="wa"><button class="on" data-p="wa-sim">Conversación</button><button data-p="wa-real">Pantalla real</button><button data-p="wa-vid">Video real</button></div>
+      <div class="pane" id="wa-sim" style="display:flex;flex-direction:column;gap:12px;flex:1;min-height:0">
+        <div class="timeline" id="tl"></div>
+        <div class="ctl"><button class="btn lime" id="waNext">Siguiente mensaje</button><button class="btn ghost" id="waReset">Reiniciar</button><span class="tag rec" style="background:#1E1B2E;color:#C9C4E6">Recreación con datos de ejemplo</span></div>
+      </div>
+      <div class="pane" id="wa-real" hidden style="flex:1;min-height:0"><div class="shot" style="height:100%"><img src="img/whatsapp.jpg" alt="Automatización de WhatsApp en ContratAndo" style="object-fit:contain;background:#F5F4FA"><span class="tag real">Pantalla real · automatización de WhatsApp</span></div></div>
+      <div class="pane" id="wa-vid" hidden style="flex:1;min-height:0"><video class="vid" style="max-height:100%" controls preload="none" poster="../tutorial-contratando/p5.jpg" src="../tutorial-contratando/v5.mp4"></video></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 Reglas -->
+<section class="s" id="reglas" data-notes="Estas son las reglas que ya configuramos en la vacante de demostración, con los requisitos que MetLife publica. Por confirmar: si un técnico o tecnólogo que todavía estudia cumple el requisito; por ahora queda para revisión manual. A la derecha, la pantalla real donde se configuran (clic para ampliar).">
+  <span class="step">Paso 6 · El filtro</span>
+  <h2>Si cumple y cargó su hoja de vida, <span class="hl">pasa solo a la prueba</span></h2>
+  <div class="row" style="align-items:stretch">
+    <div class="col" style="flex:1">
+      <div class="rule"><h3><span class="tag">Regla</span>Cumple requisitos → Apto</h3>
+        <div class="cond">Técnico o tecnólogo terminado, o universitario desde 3.er semestre</div>
+        <div class="cond">Un año o más de experiencia continua</div>
+        <div class="cond">Vive en Manizales o su área metropolitana</div>
+        <div class="cond">Disponibilidad presencial de tiempo completo</div>
+        <div class="cond">Acepta ingreso variable por comisiones</div>
+        <div class="then">Formulario completo con hoja de vida → «Prueba psicométrica» y sale el enlace</div>
+      </div>
+      <p style="font-size:14px;color:var(--muted)">Quien no cumple pasa a «No cumple» y queda en su base para otras vacantes. El mismo criterio para todos, en el instante en que termina el formulario.</p>
+    </div>
+    <div class="shot" style="flex:1.1" data-zoom="img/reglas.jpg"><img src="img/reglas.jpg" alt="Reglas automáticas en ContratAndo" style="object-fit:contain;background:#F5F4FA"><span class="tag real">Pantalla real · clic para ampliar</span></div>
+  </div>
+</section>
+
+<!-- 8 Pruebas -->
+<section class="s" id="pruebas" data-notes="Diez baterías con base científica. Para Consultor en Protección dejamos PERFIL 5 (conducta laboral) y CIERRE (juicio comercial). Toque cualquier batería para ver qué mide. La pantalla real muestra cómo se seleccionan para un cargo; el video explica la recomendación por nivel y área.">
+  <span class="step">Paso 7 · Las pruebas</span>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px">
+    <h2 style="max-width:700px">Elegimos las pruebas <span class="hl">según el cargo</span></h2>
+    <div class="tabs" data-tabs="pr"><button class="on" data-p="pr-cat">Catálogo</button><button data-p="pr-real">Pantalla real</button><button data-p="pr-vid">Video real</button></div>
+  </div>
+  <div class="pane" id="pr-cat" style="flex:1;display:flex;gap:28px;min-height:0">
+    <div class="bats" style="flex:1.3;align-content:start" id="bats"></div>
+    <div class="col" style="flex:1"><div class="card" id="batInfo" style="flex:1"></div></div>
+  </div>
+  <div class="pane" id="pr-real" hidden style="flex:1;min-height:0"><div class="shot" style="height:100%" data-zoom="img/pruebas.jpg"><img src="img/pruebas.jpg" alt="Selección de pruebas en ContratAndo"><span class="tag real">Pantalla real · selección de pruebas</span></div></div>
+  <div class="pane" id="pr-vid" hidden style="flex:1;min-height:0;display:flex;justify-content:center"><video class="vid" style="height:100%;width:auto" controls preload="none" poster="../tutorial-contratando/p7.jpg" src="../tutorial-contratando/v7.mp4"></video></div>
+</section>
+
+<!-- 9 En el celular -->
+<section class="s dark" id="celular" data-notes="Responda en el celular: son preguntas reales de PERFIL 5 y una situación real de CIERRE. El candidato se identifica con su documento y su teléfono, así el resultado queda en su ficha. No ve su puntaje: el resultado lo recibe el equipo de selección.">
+  <span class="step">Paso 8 · La prueba</span>
+  <div class="row">
+    <div class="col" style="flex:1">
+      <h2>La presenta desde el celular, <span class="hl">en ContratAndo</span></h2>
+      <div class="pts">
+        <div class="pt">Se identifica con documento y teléfono: el resultado queda en su ficha.</div>
+        <div class="pt">PERFIL 5: 20 frases sobre cómo actúa en el trabajo. CIERRE: 10 situaciones de venta.</div>
+        <div class="pt">Unos 10 minutos, sin tiempo límite. Si se le corta, retoma donde iba.</div>
+        <div class="pt">No ve su puntaje: el informe lo recibe el equipo de selección.</div>
+      </div>
+      <div class="ctl"><span class="tag real">Preguntas reales de la prueba · responda aquí</span></div>
+    </div>
+    <div class="phone"><div class="screen" id="evPhone"><div class="notch"></div></div></div>
+  </div>
+</section>
+
+<!-- 10 Resultados -->
+<section class="s dark" id="resultados" data-notes="Esta es la propuesta de cómo se ven los resultados. Use «Comparar resultados» para ver a los seis candidatos de prueba lado a lado y haga clic en uno para abrir su informe con gráficas, fortalezas, puntos para profundizar y preguntas para la entrevista. Las respuestas son las que dieron los candidatos de prueba en la vacante de demostración.">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+    <div class="col" style="gap:8px"><span class="step">Paso 9 · El resultado</span><h2 style="font-size:34px">El informe llega a la ficha, <span class="hl">listo para la entrevista</span></h2></div>
+    <a class="btn lime" href="resultados.html" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a>
+  </div>
+  <iframe class="frame" data-src="resultados.html" title="Resultados de las pruebas de los candidatos de demostración" loading="lazy"></iframe>
+</section>
+
+<!-- 11 PDA -->
+<section class="s" id="pda" data-notes="Si MetLife quiere conservar el PDA porque ya tiene su perfil calibrado, la opción 1 funciona desde el primer día. Que el resultado del PDA vuelva solo a ContratAndo requiere acceso a su API con la cuenta de MetLife y un desarrollo nuestro: lo evaluamos con ellos. La opción 2 no depende de nadie más.">
+  <span class="kick">Su PDA o nuestra prueba</span>
+  <h2>Ustedes eligen <span class="hl">qué prueba recibe el candidato</span></h2>
+  <div class="row" style="align-items:flex-start">
+    <div class="col" style="flex:1.2">
+      <table class="map2"><tr><th>Eje del PDA</th><th>Cómo lo leemos en ContratAndo</th></tr>
+        <tr><td>Riesgo</td><td>Apertura al cambio + iniciativa comercial</td></tr>
+        <tr><td>Extroversión</td><td>Sociabilidad</td></tr>
+        <tr><td>Paciencia</td><td>Cooperación</td></tr>
+        <tr><td>Norma</td><td>Responsabilidad</td></tr>
+        <tr><td>Autocontrol</td><td>Estabilidad emocional</td></tr></table>
+      <p style="font-size:13px;color:var(--muted)">Correspondencia aproximada por rasgos: son pruebas distintas.</p>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="opt2"><span class="num">OPCIÓN 1</span><h3>Seguir con su PDA</h3><p>La plantilla lleva el enlace de su cuenta de PDA. El resultado se consulta allá y se anota en la ficha.</p></div>
+      <div class="opt2 b"><span class="num">OPCIÓN 2</span><h3>Nuestra prueba equivalente</h3><p>Informe automático en la ficha, comparativo entre candidatos y paso de etapa por puntaje, sin salir de ContratAndo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 Cierre -->
+<section class="s vio" data-notes="Cerrar pidiendo dos decisiones: ¿usamos su PDA o nuestra prueba? y ¿con qué volumen mensual de consultores arrancamos en Manizales? Ofrecer la demo en vivo sobre la vacante ya configurada.">
+  <img class="wm" src="img/wordmark-white.svg" alt="ContratAndo">
+  <div class="row" style="gap:56px">
+    <div class="col" style="flex:1.1;gap:18px">
+      <span class="kick">Siguiente paso</span>
+      <h1 style="font-size:58px">Probémoslo con su vacante de Manizales</h1>
+      <p class="lead">La vacante de Consultor(a) en Protección ya está configurada en ContratAndo: requisitos, reglas, pruebas y asistente.</p>
+    </div>
+    <div class="pilot" style="flex:1">
+      <div class="pil"><p class="k">ELEGIR</p><p>Su PDA o nuestra prueba equivalente.</p></div>
+      <div class="pil"><p class="k">AJUSTAR</p><p>Requisitos, textos y puntaje mínimo con su equipo.</p></div>
+      <div class="pil"><p class="k">ARRANCAR</p><p>Pauta en Manizales y candidatos llegando al tablero.</p></div>
+      <div class="pil"><p class="k">DECIDIR</p><p>Revisamos resultados juntos y definimos si escalar.</p></div>
+    </div>
+  </div>
+  <p style="font-size:13px;color:#EEEBFF">ContratAndo by DesarrollAndo · Meta Business Partner · «Pantalla real»: capturas y videos de ContratAndo con vacantes de ejemplo · «Recreación»: simulaciones con datos de ejemplo</p>
+</section>
+
+</div></div>
+
+<nav id="bar" aria-label="Navegación de la presentación">
+  <button type="button" id="prev" aria-label="Anterior">←</button>
+  <span id="count" class="num"></span>
+  <button type="button" id="next" aria-label="Siguiente">→</button>
+  <div id="dots"></div>
+  <button type="button" id="notesBtn" class="hide-s">Notas (N)</button>
+  <button type="button" id="fsBtn" class="hide-s">Pantalla completa</button>
+</nav>
+<div id="notes" hidden><b>NOTAS DEL PRESENTADOR</b><span id="notesTxt"></span></div>
+<div id="lb" hidden><img alt=""></div>
+
+<script>
+const slides = [...document.querySelectorAll('.s')];
+let cur = 0;
+const stage = document.getElementById('stage'), vp = document.getElementById('viewport');
+function fit() { const w = vp.clientWidth, h = vp.clientHeight; const k = Math.min(w / 1280, h / 720) * 0.98; stage.style.transform = `scale(${k})`; }
+addEventListener('resize', fit); fit();
+const dots = document.getElementById('dots');
+slides.forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Diapositiva ' + (i + 1)); b.onclick = () => go(i); dots.appendChild(b); });
+function go(i) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('prev', k < i); s.setAttribute('aria-hidden', k !== i); });
+  slides.forEach((s, k) => { if (k !== i) s.querySelectorAll('video').forEach(v => v.pause()); });
+  [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+  cur = i; document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length;
+  document.getElementById('notesTxt').textContent = slides[i].dataset.notes || '';
+  const fr = slides[i].querySelector('iframe[data-src]'); if (fr && !fr.src) fr.src = fr.dataset.src;
+  try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+}
+document.getElementById('prev').onclick = () => go(cur - 1);
+document.getElementById('next').onclick = () => go(cur + 1);
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea')) return;
+  if (!document.getElementById('lb').hidden && e.key === 'Escape') { document.getElementById('lb').hidden = true; return; }
+  if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.target.closest('button'))) { e.preventDefault(); go(cur + 1); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  if (e.key === 'Home') go(0); if (e.key === 'End') go(slides.length - 1);
+  if (e.key === 'n' || e.key === 'N') toggleNotes();
+});
+let tx = null; vp.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+vp.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 60) go(cur + (dx < 0 ? 1 : -1)); tx = null; });
+function toggleNotes() { const n = document.getElementById('notes'); n.hidden = !n.hidden; }
+document.getElementById('notesBtn').onclick = toggleNotes;
+document.getElementById('fsBtn').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); };
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(slides.indexOf(document.getElementById(b.dataset.go)))));
+document.querySelectorAll('[data-tabs]').forEach(t => t.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  t.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); document.getElementById(x.dataset.p).hidden = x !== b; });
+  t.closest('.s').querySelectorAll('video').forEach(v => { if (v.closest('.pane').hidden) v.pause(); });
+})));
+const lb = document.getElementById('lb');
+document.querySelectorAll('.shot').forEach(s => s.addEventListener('click', () => { lb.querySelector('img').src = s.dataset.zoom || s.querySelector('img').src; lb.hidden = false; }));
+lb.addEventListener('click', () => lb.hidden = true);
+
+/* ---- anuncio y formulario de Meta ---- */
+const adPhone = document.getElementById('adPhone');
+function adStep(n) {
+  const notch = '<div class="notch"></div>';
+  if (n === 0) adPhone.innerHTML = notch + `<div class="ig-h"><div class="av">ML</div><div><b>MetLife Colombia</b><small>Publicidad · Manizales</small></div></div>
+    <div class="ad-img"><span style="font-size:11px;letter-spacing:2px;font-weight:800">ESTAMOS CONTRATANDO</span><b>¿Te ves asesorando a familias para proteger lo que más quieren?</b><span>Consultor(a) en Protección · Manizales</span></div>
+    <button class="ad-cta" data-ad="1">Postularme</button><p class="ad-txt"><b>metlifecolombia</b> Contrato directo, comisiones sin límite y formación continua. Te postulas en un minuto.</p>`;
+  if (n === 1) adPhone.innerHTML = notch + `<div class="mf"><b style="font-size:14px">Consultor(a) en Protección</b><span style="font-size:11px;color:#8e8e8e">MetLife Colombia · Meta completó tus datos</span>
+    <div class="fld"><small>Nombre completo</small>Laura Gómez</div><div class="fld"><small>Teléfono</small>+57 310 000 0000</div><div class="fld"><small>Correo</small>laura@correo.com</div>
+    <div class="fld"><small>¿Vives en Manizales o su área metropolitana?</small>Sí</div><div class="fld"><small>¿Tienes un año o más de experiencia laboral?</small>Sí</div>
+    <button class="send" data-ad="2">Enviar</button></div>`;
+  if (n === 2) adPhone.innerHTML = notch + `<div class="done-s"><i>✓</i><b style="font-size:16px">¡Listo, Laura!</b><span style="font-size:12.5px;color:#555">MetLife recibió tu postulación. Te escribiremos por WhatsApp para completar tu proceso.</span>
+    <span style="font-size:11px;color:var(--deep);font-weight:700;margin-top:8px">En ContratAndo: Laura ya está en «Nuevo»</span><button class="ad-cta" data-ad="0" style="background:#ECEAE4;color:#111">Ver de nuevo</button></div>`;
+  adPhone.querySelectorAll('[data-ad]').forEach(b => b.addEventListener('click', () => adStep(+b.dataset.ad)));
+}
+adStep(0);
+
+/* ---- tablero simulado ---- */
+const COLS = [['Nuevo', '#94A3B8'], ['Apto', '#6C4DFF'], ['Prueba psicométrica', '#0E8A5F'], ['Entrevista telefónica IA', '#4A2FE0']];
+const base = { 'Nuevo': [['Andrés Ríos', 'Meta · hace 3 min', 'Formulario 70 %']], 'Apto': [['Julián Mejía', 'Falta hoja de vida', 'Cumple requisitos']], 'Prueba psicométrica': [['Paola Ortiz', 'Enlace enviado', 'Pendiente']], 'Entrevista telefónica IA': [['Sebastián Cano', 'Prueba 87/100', 'Recomendado', 'ok']] };
+let kbState, kbT = [];
+function kbRender(hl) {
+  document.getElementById('kb').innerHTML = COLS.map(([c, col]) => `<div class="kc" style="--c:${col}"><h4><span>${c}</span><span>${kbState[c].length}</span></h4>${kbState[c].map(k => `<div class="kcard${k[0] === hl ? ' new' : ''}"><b>${k[0]}</b><span>${k[1]}</span><br><span class="chip${k[3] ? ' ' + k[3] : ''}">${k[2]}</span></div>`).join('')}</div>`).join('');
+}
+function kbReset() { kbT.forEach(clearTimeout); kbT = []; kbState = JSON.parse(JSON.stringify(base)); kbRender(); document.getElementById('kbMsg').textContent = ''; document.getElementById('kbGo').disabled = false; }
+function kbGo() {
+  document.getElementById('kbGo').disabled = true;
+  const msg = t => document.getElementById('kbMsg').textContent = t;
+  const steps = [
+    [0, () => { kbState['Nuevo'].unshift(['Laura Gómez', 'Meta · hace 2 s', 'Formulario 0 %']); msg('Llega desde el formulario de Meta y sale la plantilla de bienvenida.'); }],
+    [1800, () => { kbState['Nuevo'][0] = ['Laura Gómez', 'Meta · formulario completo', 'Formulario 100 %']; msg('Completa el formulario y carga su hoja de vida.'); }],
+    [3600, () => { kbState['Nuevo'].shift(); kbState['Apto'].unshift(['Laura Gómez', 'Regla: cumple requisitos', 'Cumple requisitos']); msg('Regla «Cumple requisitos → Apto».'); }],
+    [5400, () => { kbState['Apto'].shift(); kbState['Prueba psicométrica'].unshift(['Laura Gómez', 'Enlace enviado por WhatsApp', 'Prueba enviada']); msg('Hoja de vida cargada: pasa a la prueba y sale el enlace.'); }],
+    [7600, () => { kbState['Prueba psicométrica'][0] = ['Laura Gómez', 'Prueba completada', 'Prueba 88/100', 'ok']; msg('Presenta la prueba y el resultado queda en su ficha. Nadie tuvo que intervenir.'); document.getElementById('kbGo').disabled = false; }]
+  ];
+  steps.forEach(([t, f]) => kbT.push(setTimeout(() => { f(); kbRender('Laura Gómez'); }, t)));
+}
+document.getElementById('kbGo').onclick = () => { kbReset(); document.getElementById('kbGo').disabled = true; kbGo(); };
+document.getElementById('kbReset').onclick = kbReset;
+kbReset();
+
+/* ---- conversación de WhatsApp ---- */
+const now = ['9:41', '9:41', '9:43', '9:44', '9:52', '9:52', '10:15', '10:16'];
+const WA = [
+  { ev: ['Llega a «Nuevo»', 'Sale sola la plantilla de bienvenida'], m: [['sys', 'Hoy'], ['in', '<b class="ttl">Completa tu postulación</b>Hola, Laura 👋 Recibimos tu interés en la vacante <b>Consultor(a) en Protección</b> en Manizales. Para seguir, completa tu postulación y carga tu hoja de vida.<span class="ft">ContratAndo · Selección</span><span class="btnw">↗ Completar postulación</span>']] },
+  { ev: ['Alex responde dudas', 'Solo con la información de la vacante'], m: [['me', '¿El salario es fijo?'], ['in', 'La compensación incluye comisiones sin límite, bonificaciones y primas extralegales. El detalle te lo explican en la entrevista 😊']] },
+  { ev: ['Formulario completo', 'Regla «Cumple requisitos → Apto»'], m: [['me', 'Ya llené el formulario pero no cargué la hoja de vida 😅'], ['in', '¡Tranquila! Cárgala aquí y sigues en el proceso: <a>contratando.desarrollandoando.com/hoja-de-vida/ejramm</a>']] },
+  { ev: ['Hoja de vida cargada', 'Pasa a «Prueba psicométrica»'], m: [['me', '¡Listo, ya la cargué!']] },
+  { ev: ['Sale la plantilla de la prueba', 'prueba_psicometrica_apto, sin envío manual'], m: [['in', '<b class="ttl">Siguiente paso de tu postulación</b>Hola, Laura. Revisamos tu postulación y cumples los requisitos 🎯 El siguiente paso es una prueba en línea sobre tu estilo de trabajo y tu forma de vender. Toma unos 10 minutos.<span class="ft">ContratAndo · Proceso de selección</span><span class="btnw">↗ Hacer la prueba</span>']] },
+  { ev: ['Resultado en la ficha', 'Informe listo para el gerente'], m: [['me', '¡Ya la terminé!'], ['in', '¡Gracias, Laura! El equipo de selección revisa tu resultado y te contacta por este medio.']] }
+];
+let waI = 0;
+function tlRender() { document.getElementById('tl').innerHTML = WA.map((s, i) => `<div class="tl${i < waI - 1 ? ' done' : ''}${i === waI - 1 ? ' cur' : ''}"><span class="n">${i + 1}</span><div><b>${s.ev[0]}</b><span>${s.ev[1]}</span></div></div>`).join(''); }
+function waNext() {
+  if (waI >= WA.length) return;
+  const chat = document.getElementById('chat'); let t = 0;
+  WA[waI].m.forEach(([k, h]) => { setTimeout(() => { const d = document.createElement('div'); if (k === 'sys') { d.className = 'sys'; d.textContent = h; } else { d.className = 'b' + (k === 'me' ? ' me' : ''); d.innerHTML = h + `<span class="t">${now[Math.min(chat.children.length, now.length - 1)]}${k === 'me' ? ' ✓✓' : ''}</span>`; } chat.appendChild(d); chat.scrollTop = chat.scrollHeight; }, t); t += 650; });
+  waI++; tlRender(); document.getElementById('waNext').textContent = waI >= WA.length ? 'Fin de la conversación' : 'Siguiente mensaje'; document.getElementById('waNext').disabled = waI >= WA.length;
+}
+function waReset() { waI = 0; document.getElementById('chat').innerHTML = ''; document.getElementById('waNext').disabled = false; document.getElementById('waNext').textContent = 'Siguiente mensaje'; waNext(); }
+document.getElementById('waNext').onclick = waNext; document.getElementById('waReset').onclick = waReset;
+waReset();
+
+/* ---- catálogo de baterías ---- */
+const BATS = [
+  ['B1', 'PATRÓN', 'Razonamiento abstracto y series', 'Cognitiva · 8 min', 'Mide la capacidad de encontrar reglas en patrones nuevos. Útil en cargos que aprenden procesos complejos.'],
+  ['B2', 'CIFRA', 'Razonamiento numérico aplicado', 'Cognitiva · 10 min', 'Cálculos y lectura de cifras del día a día: comisiones, porcentajes, cartera.'],
+  ['B3', 'VERBA', 'Comprensión verbal', 'Cognitiva · sin tiempo límite', 'Entender instrucciones y textos, y expresarse con precisión.'],
+  ['B4', 'EXACTA', 'Atención al detalle y velocidad', 'Cognitiva · 4 min', 'Detectar errores rápido. Clave en digitación, facturación y back office.'],
+  ['B5', 'PERFIL 5', 'Inventario de conducta laboral', 'Conductual · sin tiempo límite', '20 frases sobre cómo actúa en el trabajo. Mide responsabilidad, estabilidad emocional, sociabilidad, cooperación y apertura al cambio. Es la lectura más cercana a los ejes del PDA.', 1],
+  ['B6', 'ÍNTEGRA', 'Confiabilidad e integridad laboral', 'Conductual · sin tiempo límite', 'Actitud frente a normas, manejo de dinero e información.'],
+  ['B7', 'ARRAIGO', 'Trayectoria y permanencia', 'Conductual · sin tiempo límite', 'Señales de permanencia en el cargo: ayuda a bajar la rotación temprana.'],
+  ['B8', 'CONTACTO', 'Juicio situacional de servicio', 'Situacional · sin tiempo límite', 'Cómo reacciona ante clientes y compañeros en situaciones de servicio.'],
+  ['B9', 'CIERRE', 'Juicio situacional comercial', 'Situacional · sin tiempo límite', '10 situaciones reales de venta: objeciones de precio, «déjeme pensarlo», metas atrasadas, clientes que dejan de responder. Mide manejo de objeciones, iniciativa y cuidado de la relación.', 1],
+  ['B10', 'MANDO', 'Juicio situacional de liderazgo', 'Situacional · sin tiempo límite', 'Para coordinadores y jefes: delegar, corregir y sostener la meta del equipo.']
+];
+function batShow(i) {
+  const b = BATS[i];
+  document.querySelectorAll('.bat').forEach((x, k) => x.style.outline = k === i ? '3px solid var(--lime)' : '');
+  document.getElementById('batInfo').innerHTML = `<span class="num">${b[0]} · ${b[3].toUpperCase()}</span><h3 style="font-size:26px">${b[1]}</h3><p style="font-size:16px;color:var(--ink)">${b[2]}</p><p style="font-size:15px">${b[4]}</p>${b[5] ? '<span class="tag" style="align-self:flex-start;margin-top:auto">Seleccionada para Consultor(a) en Protección</span>' : '<span class="tag rec" style="align-self:flex-start;margin-top:auto">Disponible en el catálogo</span>'}`;
+}
+document.getElementById('bats').innerHTML = BATS.map((b, i) => `<button type="button" class="bat${b[5] ? ' on' : ''}" data-i="${i}"><span class="c">${b[0]}</span><div><b>${b[1]}</b><span>${b[2]}</span></div></button>`).join('');
+document.querySelectorAll('.bat').forEach(b => b.addEventListener('click', () => batShow(+b.dataset.i)));
+batShow(4);
+
+/* ---- prueba en el celular (preguntas reales) ---- */
+const EVQ = [
+  ['PERFIL 5', 1, 'Termino lo que empiezo, aunque se me alargue el día.', ['Nunca', 'Casi nunca', 'A veces', 'Casi siempre', 'Siempre']],
+  ['PERFIL 5', 9, 'Me acerco a hablar con personas que no conozco.', ['Nunca', 'Casi nunca', 'A veces', 'Casi siempre', 'Siempre']],
+  ['CIERRE', 2, 'El cliente dice: «Déjeme pensarlo y yo lo llamo». ¿Qué hace primero?', ['Pregunto qué necesita pensar y agendo fecha concreta', 'Agendo yo la próxima conversación antes de despedirme', 'Le dejo mis datos y espero', 'Insisto hasta que decida ahora']]
+];
+let evI = -1;
+function evRender() {
+  const p = document.getElementById('evPhone'), notch = '<div class="notch"></div>';
+  if (evI === -1) { p.innerHTML = notch + `<div class="ev"><b style="font-size:15px">Consultor(a) en Protección</b><span style="font-size:12px;color:var(--muted)">MetLife Colombia</span><p style="font-size:13px">Hola Laura, vas a presentar 2 evaluaciones:</p>
+    <div class="opt" style="cursor:default"><b>PERFIL 5</b><br><span style="color:var(--muted)">20 preguntas · sin tiempo límite</span></div><div class="opt" style="cursor:default"><b>CIERRE</b><br><span style="color:var(--muted)">10 preguntas · sin tiempo límite</span></div>
+    <p style="font-size:11.5px;color:var(--muted)">No hay respuestas buenas ni malas. Responde con sinceridad.</p><button class="btn" style="margin-top:auto" id="evStart">Comenzar</button></div>`;
+    document.getElementById('evStart').onclick = () => { evI = 0; evRender(); }; return; }
+  if (evI >= EVQ.length) { p.innerHTML = notch + `<div class="done-s"><i>✓</i><b style="font-size:16px">Listo, terminaste</b><span style="font-size:12.5px;color:#555">Tus respuestas quedaron registradas. El equipo de selección continuará con tu proceso.</span><button class="btn ghost" id="evAgain" style="margin-top:10px">Ver de nuevo</button></div>`;
+    document.getElementById('evAgain').onclick = () => { evI = -1; evRender(); }; return; }
+  const [t, n, q, o] = EVQ[evI], tot = t === 'CIERRE' ? 10 : 20;
+  p.innerHTML = notch + `<div class="ev"><div class="top"><span>${t}</span><span>${n}/${tot}</span></div><div class="prog"><i style="width:${n / tot * 100}%"></i></div>
+    <p class="q">${q}</p>${o.map(x => `<button type="button" class="opt">${x}</button>`).join('')}<span style="margin-top:auto;font-size:10.5px;color:var(--muted);text-align:center">Con la tecnología de ContratAndo</span></div>`;
+  p.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => { b.classList.add('sel'); setTimeout(() => { evI++; evRender(); }, 350); }));
+}
+evRender();
+
+go(Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+</script>
+</body>
+</html>

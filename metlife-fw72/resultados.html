@@ -1,0 +1,529 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><title>Resultados de pruebas · MetLife</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Simulación del panel de ContratAndo: tablero, ficha del candidato, comparativo e informe imprimible de pruebas psicométricas. */
+:root {
+  --bg: #F6F5FB; --surface: #FFFFFF; --surface-2: #F1F0F6; --ink: #17142B; --muted: #6B6880; --line: #E5E3EE;
+  --violet: #6C4DFF; --violet-ink: #4A2FE0; --violet-soft: #EEEBFF;
+  --ok: #0E8A5F; --ok-soft: #E3F6EE; --warn: #A35A00; --warn-soft: #FFF1DC; --bad: #C0392B; --bad-soft: #FDECEA;
+  --band: #DCD5FF; --grid: #E9E7F1;
+  --s1: #E6E1FF; --s2: #B9ABFF; --s3: #7A5CFF; --s4: #4325D6; --t1: #17142B; --t2: #17142B; --t3: #FFFFFF; --t4: #FFFFFF;
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F0D1A; --surface: #191626; --surface-2: #221E33; --ink: #F2F0FA; --muted: #A9A5BD; --line: #2E2A42;
+  --violet: #8B73FF; --violet-ink: #B9ABFF; --violet-soft: #2A2250;
+  --ok: #34D399; --ok-soft: #10302A; --warn: #F5B04F; --warn-soft: #33240F; --bad: #FF7A6B; --bad-soft: #3A1714;
+  --band: #352C66; --grid: #2B2740;
+  --s1: #2D2654; --s2: #4B3CA6; --s3: #8069FF; --s4: #C3B7FF; --t1: #F2F0FA; --t2: #F2F0FA; --t3: #0F0D1A; --t4: #0F0D1A; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0F0D1A; --surface: #191626; --surface-2: #221E33; --ink: #F2F0FA; --muted: #A9A5BD; --line: #2E2A42;
+  --violet: #8B73FF; --violet-ink: #B9ABFF; --violet-soft: #2A2250;
+  --ok: #34D399; --ok-soft: #10302A; --warn: #F5B04F; --warn-soft: #33240F; --bad: #FF7A6B; --bad-soft: #3A1714;
+  --band: #352C66; --grid: #2B2740;
+  --s1: #2D2654; --s2: #4B3CA6; --s3: #8069FF; --s4: #C3B7FF; --t1: #F2F0FA; --t2: #F2F0FA; --t3: #0F0D1A; --t4: #0F0D1A; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.45 }
+button { font: inherit; color: inherit }
+button:focus-visible, .kcard:focus-visible, tr[tabindex]:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px }
+.num { font-variant-numeric: tabular-nums }
+h1, h2, h3, h4 { text-wrap: balance }
+
+.demo { background: var(--violet); color: #fff; padding-block: 8px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font-size: 13px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap }
+.demo b { font-weight: 700 }
+.demo button { background: rgba(255,255,255,.18); border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; color: #fff }
+
+.app { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: calc(100vh - 40px) }
+.side { background: var(--surface); border-right: 1px solid var(--line); padding: 20px 14px; display: flex; flex-direction: column; gap: 18px }
+.brand { font-weight: 800; font-size: 22px; letter-spacing: -0.6px; color: var(--violet); line-height: 1 }
+.brand small { display: block; font-size: 10px; color: var(--muted); font-weight: 500; letter-spacing: 0; margin-top: 4px }
+.nav { display: flex; flex-direction: column; gap: 2px }
+.nav p { margin: 0 0 6px; font-size: 12px; color: var(--muted) }
+.nav span { padding: 8px 10px; border-radius: 10px; color: var(--muted) }
+.nav span.on { background: var(--violet-soft); color: var(--violet-ink); font-weight: 700 }
+.org { margin-top: auto; display: flex; gap: 10px; align-items: center; font-size: 12px }
+.org .av { width: 32px; height: 32px; border-radius: 50%; background: var(--violet); color: #fff; display: grid; place-items: center; font-weight: 700; flex: none }
+
+.main { min-width: 0; padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 14px }
+.crumb { color: var(--muted); font-size: 13px }
+.crumb b { color: var(--ink); font-weight: 600 }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap }
+.head h1 { margin: 0; font-size: 24px; letter-spacing: -0.4px }
+.head p { margin: 2px 0 0; color: var(--muted) }
+.seg { display: inline-flex; background: var(--surface-2); border-radius: 12px; padding: 4px; gap: 2px }
+.seg button { border: 0; background: none; padding: 7px 14px; border-radius: 9px; cursor: pointer; color: var(--muted); font-weight: 600; font-size: 13px }
+.seg button.on { background: var(--surface); color: var(--violet-ink); box-shadow: 0 1px 3px rgba(0,0,0,.08) }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 16px; align-items: start }
+[hidden] { display: none !important }
+
+.board { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; min-width: 0 }
+.col { flex: 0 0 232px; background: var(--surface-2); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px; border-top: 3px solid var(--c, var(--violet)) }
+.col-h { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 13px; padding: 2px 4px }
+.col-h .n { background: var(--surface); border-radius: 999px; padding: 0 9px; font-size: 12px; color: var(--violet-ink) }
+.kcard { background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; cursor: pointer; text-align: left; width: 100% }
+.kcard:hover { border-color: var(--violet) }
+.kcard.sel { border-color: var(--violet); box-shadow: 0 6px 20px color-mix(in srgb, var(--violet) 22%, transparent) }
+.who { display: flex; gap: 8px; align-items: center }
+.ini { width: 30px; height: 30px; border-radius: 50%; background: var(--violet-soft); color: var(--violet-ink); display: grid; place-items: center; font-size: 11px; font-weight: 700; flex: none }
+.who b { font-weight: 700; font-size: 13px; display: block; line-height: 1.2 }
+.who span { font-size: 11px; color: var(--muted); font-family: var(--mono) }
+.chips { display: flex; flex-wrap: wrap; gap: 5px }
+.chip { font-size: 11px; border-radius: 999px; padding: 1px 8px; background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap }
+.chip.ok { background: var(--ok-soft); color: var(--ok) }
+.chip.vi { background: var(--violet-soft); color: var(--violet-ink) }
+.chip.wa { background: var(--warn-soft); color: var(--warn) }
+.chip.ba { background: var(--bad-soft); color: var(--bad) }
+.spark { display: flex; align-items: flex-end; gap: 3px; height: 22px }
+.spark i { width: 8px; border-radius: 2px 2px 0 0; background: var(--s3) }
+.spark i.lo { background: var(--warn) }
+.mini { display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--muted) }
+.bar { height: 4px; border-radius: 2px; background: var(--line) }
+.bar i { display: block; height: 4px; border-radius: 2px; background: var(--violet) }
+.meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted) }
+
+.ficha { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; position: sticky; top: env(safe-area-inset-top, 0px); max-height: calc(100vh - 80px); overflow: auto; min-width: 0 }
+.f-head { padding: 18px 18px 12px; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid var(--line) }
+.f-head .ini { width: 46px; height: 46px; font-size: 15px }
+.f-head h2 { margin: 0; font-size: 18px; line-height: 1.2 }
+.f-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted) }
+.tabs { display: flex; gap: 2px; padding: 8px 10px 0; border-bottom: 1px solid var(--line); overflow-x: auto }
+.tab { background: none; border: 0; padding: 8px 10px; font-size: 13px; color: var(--muted); border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap }
+.tab.on { color: var(--violet-ink); border-bottom-color: var(--violet); font-weight: 700 }
+.pane { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 14px }
+.btn { background: var(--violet); color: #fff; border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer }
+.btn.ghost { background: var(--surface-2); color: var(--ink) }
+.btn[disabled] { opacity: .5; cursor: default }
+.kv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; font-size: 13px }
+.kv span { color: var(--muted) }
+.kv b { font-weight: 600; text-align: right }
+.empty { text-align: center; color: var(--muted); padding: 24px 10px; display: flex; flex-direction: column; gap: 10px; align-items: center }
+.empty b { color: var(--ink); font-weight: 700 }
+.log { display: flex; flex-direction: column; gap: 10px; font-size: 12.5px }
+.log div { border-left: 2px solid var(--line); padding-left: 10px }
+.log span { display: block; color: var(--muted); font-size: 11px }
+.note { font-size: 11.5px; color: var(--muted); margin: 0 }
+.read { background: var(--surface-2); border-radius: 12px; padding: 12px 14px; font-size: 12.5px; display: flex; flex-direction: column; gap: 6px }
+.read ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px }
+
+/* bloques del resultado */
+.hero { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap }
+.hero .big { font-size: 46px; font-weight: 800; letter-spacing: -1.5px; line-height: 1 }
+.hero .big small { font-size: 16px; color: var(--muted); font-weight: 600; letter-spacing: 0 }
+.hero .lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px }
+.status { display: inline-flex; gap: 6px; align-items: center; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 700 }
+.status svg { width: 16px; height: 16px; flex: none }
+.status.ok { background: var(--ok-soft); color: var(--ok) }
+.status.wa { background: var(--warn-soft); color: var(--warn) }
+.status.ba { background: var(--bad-soft); color: var(--bad) }
+.meters { display: flex; flex-direction: column; gap: 12px }
+.meter { display: grid; grid-template-columns: 150px minmax(0, 1fr) 40px; gap: 4px 12px; align-items: center }
+.meter .lb b { font-weight: 700; font-size: 13px; display: block }
+.meter .lb span { color: var(--muted); font-size: 11px }
+.meter .v { font-weight: 700; text-align: right; font-size: 14px }
+.meter .why { grid-column: 2 / 4; font-size: 12px; color: var(--muted); margin-top: -2px }
+.track { position: relative; height: 12px; background: var(--surface-2); border-radius: 6px; cursor: default }
+.track .band { position: absolute; top: 0; bottom: 0; background: var(--band); border-radius: 6px }
+.track .fill { position: absolute; left: 0; top: 3px; height: 6px; border-radius: 0 4px 4px 0; background: var(--violet) }
+.track .fill.lo { background: var(--warn) }
+.lvl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); margin-left: 6px }
+.legend { font-size: 11.5px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; align-items: center }
+.legend i { display: inline-block; width: 18px; height: 8px; border-radius: 4px; vertical-align: middle; margin-right: 5px }
+.legend i.ln { height: 3px; border-radius: 2px }
+.radar { width: 100%; max-width: 400px; height: auto; display: block; margin: 0 auto }
+.radar text { font-family: var(--font) }
+
+/* comparativo */
+.cmp-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0 }
+.cmp-wrap h2 { margin: 0; font-size: 17px }
+.cmp-wrap > p { margin: -8px 0 0; color: var(--muted); font-size: 13px }
+.tscroll { overflow-x: auto }
+table.cmp { border-collapse: separate; border-spacing: 2px; width: 100%; min-width: 860px; font-size: 13px }
+.cmp th { font-size: 11px; color: var(--muted); font-weight: 600; text-align: center; padding: 4px 6px; vertical-align: bottom }
+.cmp th.grp { font-size: 11px; color: var(--ink); font-weight: 700; border-bottom: 2px solid var(--line) }
+.cmp td { text-align: center; padding: 8px 6px; border-radius: 6px; font-weight: 700 }
+.cmp td.name { text-align: left; font-weight: 600; white-space: nowrap; background: none }
+.cmp td.name small { display: block; color: var(--muted); font-weight: 500; font-size: 11px }
+.cmp td.lo { box-shadow: inset 0 0 0 2px var(--warn) }
+.cmp tr[tabindex] { cursor: pointer }
+.cmp tr[tabindex]:hover td.name { color: var(--violet-ink) }
+.cmp td.st { background: none; text-align: left; white-space: nowrap }
+.q1 { background: var(--s1); color: var(--t1) } .q2 { background: var(--s2); color: var(--t2) } .q3 { background: var(--s3); color: var(--t3) } .q4 { background: var(--s4); color: var(--t4) }
+.cmp td.pend { background: var(--surface-2); color: var(--muted); font-weight: 500 }
+
+/* informe */
+.ovl { position: fixed; inset: 0; background: rgba(15, 13, 26, .55); z-index: 30; overflow-y: auto; padding: 24px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px)) }
+.rep { max-width: 980px; margin: 0 auto; background: var(--surface); border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.25) }
+.rep-top { background: var(--violet); color: #fff; padding: 22px 26px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start }
+.rep-top .brand { color: #fff }
+.rep-top .brand small { color: #E3DDFF }
+.rep-top h2 { margin: 14px 0 2px; font-size: 26px; letter-spacing: -0.5px }
+.rep-top p { margin: 0; color: #EEEBFF; font-size: 13px }
+.rep-actions { display: flex; gap: 8px; flex-wrap: wrap }
+.rep-actions button { background: rgba(255,255,255,.18); color: #fff; border: 0; border-radius: 10px; padding: 8px 14px; font-weight: 700; cursor: pointer }
+.rep-actions button.pri { background: #fff; color: var(--violet-ink) }
+.rep-body { padding: 24px 26px 28px; display: flex; flex-direction: column; gap: 22px }
+.sec h3 { margin: 0 0 4px; font-size: 16px }
+.sec > p.sub { margin: 0 0 14px; color: var(--muted); font-size: 12.5px }
+.kpis { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 12px }
+.kpi { background: var(--surface-2); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px }
+.kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 600 }
+.kpi .val { font-size: 28px; font-weight: 800; letter-spacing: -0.8px; line-height: 1.1 }
+.kpi .val small { font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: 0 }
+.kpi.main { background: var(--violet-soft) }
+.kpi.main .val { font-size: 44px }
+.two { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 24px; align-items: center }
+.card { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px }
+.sit { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; margin: 6px 0 8px }
+.sit div { height: 34px; border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 700; cursor: default }
+.sit-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px }
+.sit-list li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: start; font-size: 12.5px; border-bottom: 1px solid var(--line); padding-bottom: 8px }
+.sit-list li .n { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-size: 11px; font-weight: 700 }
+.sit-list li b { font-weight: 700 }
+.sit-list li span { color: var(--muted) }
+.sit-list li em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap }
+details summary { cursor: pointer; font-weight: 700; font-size: 13px; color: var(--violet-ink); margin-top: 6px }
+details[open] summary { margin-bottom: 10px }
+.cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+.box { border-radius: 14px; padding: 14px 16px; font-size: 13px }
+.box h4 { margin: 0 0 8px; font-size: 13px; display: flex; gap: 6px; align-items: center }
+.box ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px }
+.box.g { background: var(--ok-soft) } .box.g h4 { color: var(--ok) }
+.box.w { background: var(--warn-soft) } .box.w h4 { color: var(--warn) }
+.box.v { background: var(--violet-soft) } .box.v h4 { color: var(--violet-ink) }
+table.pda { width: 100%; border-collapse: collapse; font-size: 12.5px }
+.pda th, .pda td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line) }
+.pda th { font-size: 11px; color: var(--muted); font-weight: 600 }
+.pda td.num { text-align: right; font-weight: 700 }
+.foot { border-top: 1px solid var(--line); padding-top: 14px; font-size: 11.5px; color: var(--muted); display: flex; flex-direction: column; gap: 4px }
+
+.tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12px; padding: 7px 10px; border-radius: 8px; max-width: 280px; line-height: 1.35; opacity: 0; transition: opacity .08s }
+.tip b { font-weight: 700 }
+
+@media (max-width: 1100px) { .work { grid-template-columns: minmax(0, 1fr) } .ficha { position: static; max-height: none } }
+@media (max-width: 820px) { .kpis { grid-template-columns: 1fr 1fr } .kpi.main { grid-column: 1 / -1 } .two { grid-template-columns: minmax(0, 1fr) } .cols3 { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 760px) { .app { grid-template-columns: minmax(0, 1fr) } .side { display: none } .meter { grid-template-columns: 112px minmax(0, 1fr) 34px } .meter .why { grid-column: 1 / -1 } .rep-body, .rep-top { padding-left: 16px; padding-right: 16px } .ovl { padding: 0 } .rep { border-radius: 0 } .sit div { height: 28px; font-size: 11px } }
+@media (prefers-reduced-motion: no-preference) { .fill { transition: width .5s ease } }
+@media print {
+  body { background: #fff }
+  body > *:not(#ovl) { display: none !important }
+  .ovl { position: static; background: none; padding: 0; overflow: visible }
+  .rep { box-shadow: none; border-radius: 0; max-width: none }
+  .rep-actions { display: none }
+  .sec, .card, .box, .kpi { break-inside: avoid }
+  details > *:not(summary) { display: block }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+}
+</style>
+
+<div class="demo"><span><b>Simulación con datos de ejemplo.</b> Las respuestas son las que dieron los candidatos de prueba en ContratAndo; la forma de mostrarlas es una propuesta de diseño.</span><button type="button" id="themeBtn">Modo oscuro</button></div>
+<div class="app">
+  <aside class="side" aria-label="Navegación">
+    <div class="brand">ContratAndo.<small>by DesarrollAndo</small></div>
+    <div class="nav"><p>Navegación</p><span>Dashboard</span><span class="on">Cargos</span><span>Flujo de aprobación</span><span>Reportes</span><span>Equipo</span><span>Configuración</span></div>
+    <div class="org"><div class="av">ML</div><div><b>MetLife Colombia</b><br><span style="color:var(--muted)">Selección · demo</span></div></div>
+  </aside>
+  <main class="main">
+    <div class="crumb">Cargos › Detalle › <b id="crumbView">Kanban</b></div>
+    <div class="head">
+      <div><h1>Consultor(a) en Protección</h1><p>Manizales · 14 candidatos · Pruebas: PERFIL 5 (conducta laboral) y CIERRE (juicio comercial)</p></div>
+      <div class="seg" role="tablist" aria-label="Vista"><button type="button" role="tab" class="on" data-v="board" aria-selected="true">Tablero</button><button type="button" role="tab" data-v="cmp" aria-selected="false">Comparar resultados</button></div>
+    </div>
+    <div class="work" id="vBoard">
+      <div class="board" id="board" aria-label="Tablero de candidatos"></div>
+      <section class="ficha" id="ficha" aria-live="polite"></section>
+    </div>
+    <section class="cmp-wrap" id="vCmp" hidden></section>
+  </main>
+</div>
+<div class="ovl" id="ovl" hidden role="dialog" aria-modal="true" aria-labelledby="repTitle"></div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+const STAGES = [['Nuevo', '#94A3B8'], ['Apto', '#6C4DFF'], ['Prueba psicométrica', '#0E8A5F'], ['Entrevista telefónica IA', '#4A2FE0'], ['Entrevista con gerente', '#A35A00'], ['Contratado', '#059669'], ['No cumple', '#9CA3AF']];
+// PERFIL 5: 20 frases, 4 por rasgo; d = qué tan favorable fue cada respuesta (0 a 4).
+const TRAITS = [
+  { k: 'resp', n: 'Responsabilidad', pda: 'Norma', band: [70, 100],
+    t: ['Riesgo de incumplir fechas o dejar para después lo que no le gusta.', 'Cumple lo pactado; puede necesitar seguimiento en tareas poco agradables.', 'Cumple compromisos y fechas sin que nadie lo revise.'],
+    q: '«Cuéntame de una vez que se te pasó un compromiso con un cliente. ¿Qué hiciste?»' },
+  { k: 'esta', n: 'Estabilidad emocional', pda: 'Autocontrol', band: [65, 100],
+    t: ['El rechazo o un mal día pueden afectar su rendimiento por varias horas.', 'Maneja la presión la mayor parte del tiempo.', 'Mantiene la calma ante el rechazo y la presión de la meta.'],
+    q: '«Háblame de un mes en que no llegaste a la meta. ¿Cómo te sentiste y qué hiciste?»' },
+  { k: 'soci', n: 'Sociabilidad', pda: 'Extroversión', band: [70, 100],
+    t: ['Prefiere trabajar solo; prospectar en frío puede costarle.', 'Se relaciona bien, aunque prospectar en frío le exige esfuerzo.', 'Inicia conversaciones con desconocidos con facilidad.'],
+    q: '«¿Cómo consigues clientes nuevos cuando se te acaban los referidos?»' },
+  { k: 'coop', n: 'Cooperación', pda: 'Paciencia', band: [55, 95],
+    t: ['Puede chocar con el equipo o resistir la retroalimentación.', 'Colabora cuando se lo piden.', 'Pone al equipo y al cliente por delante; acepta correcciones.'],
+    q: '«Cuéntame de una vez que te corrigieron una venta. ¿Qué cambiaste?»' },
+  { k: 'aper', n: 'Apertura al cambio', pda: 'Riesgo', band: [60, 100],
+    t: ['Prefiere lo conocido; los cambios de producto o proceso lo incomodan.', 'Se adapta con tiempo y acompañamiento.', 'Se adapta rápido a nuevos productos y procedimientos.'],
+    q: '«¿Qué cambio en tu trabajo te costó más y cómo te adaptaste?»' }
+];
+// CIERRE: 10 situaciones; opciones ordenadas de la más a la menos adecuada (clave de la demo).
+const SIT = [
+  ['«Está muy caro, la competencia me lo deja más barato»', 'obj', ['Pregunto qué incluye la oferta con la que me compara', 'Explico por qué nuestro producto vale más', 'Ofrezco un descuento de inmediato', 'Le digo que compre con la competencia']],
+  ['«Déjeme pensarlo y yo lo llamo»', 'obj', ['Pregunto qué necesita pensar y agendo fecha concreta', 'Agendo yo la próxima conversación antes de despedirme', 'Le dejo mis datos y espero', 'Insisto hasta que decida ahora']],
+  ['El cliente le recuerda una falla real del producto', 'obj', ['Reconozco la falla y explico qué cambió desde entonces', 'Escalo el caso a soporte antes de seguir vendiendo', 'Cambio de tema hacia los beneficios', 'Digo que eso no me consta']],
+  ['Media semana y va por debajo de la mitad de la meta', 'ini', ['Reviso qué está fallando y aumento la cantidad de contactos', 'Me concentro en los que están casi cerrados', 'Le pido a mi jefe más prospectos', 'Espero que la segunda mitad sea mejor']],
+  ['Termina su ruta una hora antes', 'ini', ['Busco visitas adicionales en la zona', 'Adelanto trabajo de mañana', 'Actualizo mi registro de clientes', 'Termino la jornada']],
+  ['Ocho contactos seguidos sin respuesta positiva', 'ini', ['Hago el noveno y reviso el discurso al terminar el bloque', 'Paro y reviso qué estoy diciendo mal antes de seguir', 'Cambio de actividad un rato', 'Doy por perdida la jornada']],
+  ['Un cliente de dos años dejó de responder', 'rel', ['Le pregunto directamente si pasó algo con el servicio', 'Lo busco por otro canal con un motivo útil para él', 'Le mando la promoción del mes', 'Espero a que él me busque']],
+  ['Podría cerrar vendiendo algo que el cliente no necesita', 'rel', ['No lo vendo y le ofrezco lo que sí le sirve', 'Le explico las dos opciones y que decida', 'Lo vendo pero le advierto que puede devolverlo', 'Lo vendo, el cliente sabrá']],
+  ['Problema de facturación fuera de su área', 'rel', ['Lo acompaño hasta que quede resuelto aunque no sea mi área', 'Lo conecto con el área y hago seguimiento', 'Le paso el contacto del área', 'Le digo que no es mi tema']],
+  ['Pide un plazo de pago que la empresa no da', 'rel', ['Le presento las opciones reales y consulto si hay margen', 'Consulto con mi jefe antes de responder', 'Le digo que no y cierro', 'Se lo prometo y después veo cómo lo resuelvo']]
+];
+const SUBS = [
+  { k: 'obj', n: 'Manejo de objeciones', band: [67, 100], q: '«Un cliente te dice que lo va a pensar. Muéstrame qué le respondes.»' },
+  { k: 'ini', n: 'Iniciativa comercial', band: [67, 100], q: '«¿Qué haces cuando a mitad de mes vas por debajo de la meta?»' },
+  { k: 'rel', n: 'Cuidado de la relación', band: [67, 100], q: '«¿Has dejado de venderle algo a un cliente porque no le servía? Cuéntame.»' }
+];
+const QUAL = ['Óptima', 'Adecuada', 'Débil', 'Inadecuada'];
+const QSC = [100, 67, 33, 0];
+const QCLS = ['q4', 'q3', 'q2', 'q1'];
+
+const C = [
+  { id: 'C-0001', n: 'Felipe Salazar', tel: '+57 300 000 0101', st: 'Prueba psicométrica', src: 'Meta', f: 100, ing: '2 dic, 12:26 p. m.', test: { done: '2 dic, 2:08 p. m.', D: [3,3,3,4, 4,1,3,0, 3,0,3,3, 3,3,4,4, 3,1,4,3], R: [0,0,0,0,0,0,0,1,1,0] } },
+  { id: 'C-0002', n: 'Paola Ortiz', tel: '+57 300 000 0102', st: 'Prueba psicométrica', src: 'Meta', f: 100, ing: '2 dic, 12:26 p. m.', sent: '2 dic, 12:27 p. m.' },
+  { id: 'C-0003', n: 'Sebastián Cano', tel: '+57 300 000 0103', st: 'Entrevista telefónica IA', src: 'Meta', f: 100, ing: '2 dic, 12:26 p. m.', test: { done: '2 dic, 2:10 p. m.', D: [4,3,4,3, 3,3,4,3, 4,4,4,3, 3,3,3,2, 4,4,4,3], R: [0,0,1,0,0,0,1,1,1,0] } },
+  { id: 'C-0004', n: 'Daniela Restrepo', tel: '+57 300 000 0104', st: 'Entrevista telefónica IA', src: 'Web', f: 100, ing: '2 dic, 12:26 p. m.', city: 'Villamaría', test: { done: '2 dic, 2:11 p. m.', D: [3,3,4,3, 3,2,3,2, 3,2,2,3, 4,4,4,4, 2,2,3,2], R: [0,1,0,1,1,1,0,0,0,0] } },
+  { id: 'C-0005', n: 'Camilo Henao', tel: '+57 300 000 0105', st: 'Entrevista con gerente', src: 'Meta', f: 100, ing: '2 dic, 12:26 p. m.', voice: 8.9, test: { done: '2 dic, 2:12 p. m.', D: [4,4,4,3, 4,3,4,3, 4,3,4,4, 3,4,3,3, 4,3,4,4], R: [0,0,0,0,0,0,0,0,1,0] } },
+  { id: 'C-0006', n: 'Valentina Osorio', tel: '+57 300 000 0106', st: 'Entrevista con gerente', src: 'Meta', f: 100, ing: '2 dic, 12:26 p. m.', voice: 8.2, test: { done: '2 dic, 2:14 p. m.', D: [3,2,3,2, 2,1,2,2, 4,3,4,3, 3,2,3,3, 3,2,3,2], R: [1,0,1,0,1,1,1,1,1,1] } },
+  { id: 'C-0007', n: 'Mateo Giraldo', tel: '+57 300 000 0107', st: 'Contratado', src: 'Referido', f: 100, ing: '2 dic, 12:27 p. m.', voice: 8.6, test: { done: '2 dic, 2:16 p. m.', D: [4,3,4,3, 3,3,3,3, 3,3,4,3, 4,3,4,3, 3,3,3,3], R: [0,0,0,1,0,0,0,0,0,1] } },
+  { id: 'C-0008', n: 'Julián Mejía', tel: '+57 300 000 0108', st: 'Apto', src: 'Meta', f: 63, ing: '2 dic, 12:27 p. m.', cvMissing: true },
+  { id: 'C-0009', n: 'Natalia Arias', tel: '+57 300 000 0109', st: 'Apto', src: 'Meta', f: 63, ing: '2 dic, 12:27 p. m.', cvMissing: true },
+  { id: 'C-0010', n: 'Laura Gómez', tel: '+57 300 000 0110', st: 'Nuevo', src: 'Meta', f: 0, ing: '2 dic, 12:27 p. m.' },
+  { id: 'C-0011', n: 'Andrés Ríos', tel: '+57 300 000 0111', st: 'Nuevo', src: 'Meta', f: 0, ing: '2 dic, 12:27 p. m.', city: 'Chinchiná' },
+  { id: 'C-0012', n: 'Carolina Díaz', tel: '+57 300 000 0112', st: 'Nuevo', src: 'WhatsApp', f: 0, ing: '2 dic, 12:27 p. m.' },
+  { id: 'C-0013', n: 'Jorge Pineda', tel: '+57 300 000 0113', st: 'No cumple', src: 'Web', f: 88, ing: '2 dic, 12:27 p. m.', why: 'Formación: bachiller' },
+  { id: 'C-0014', n: 'Marcela Cardona', tel: '+57 300 000 0114', st: 'No cumple', src: 'Meta', f: 88, ing: '2 dic, 12:27 p. m.', city: 'Pereira', why: 'Vive fuera de Manizales; no acepta ingreso variable' }
+];
+
+const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
+const ini = n => n.split(' ').map(w => w[0]).slice(0, 2).join('');
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const lvlIdx = v => v >= 80 ? 2 : v >= 60 ? 1 : 0;
+const LVL = ['Bajo', 'Medio', 'Alto'];
+const seq = v => v >= 90 ? 'q4' : v >= 75 ? 'q3' : v >= 60 ? 'q2' : 'q1';
+
+function score(t) {
+  if (t._s) return t._s;
+  const p = {}; TRAITS.forEach((tr, i) => { p[tr.k] = Math.round(t.D.slice(i * 4, i * 4 + 4).reduce((a, b) => a + b, 0) / 16 * 100); });
+  const c = {}; SUBS.forEach(s => { const idx = SIT.map((x, i) => x[1] === s.k ? i : -1).filter(i => i >= 0); c[s.k] = Math.round(avg(idx.map(i => QSC[t.R[i]]))); });
+  const p5 = Math.round(avg(Object.values(p))), ci = Math.round(avg(Object.values(c)));
+  const total = Math.round(p5 * 0.5 + ci * 0.5);
+  const below = TRAITS.filter(tr => p[tr.k] < tr.band[0]).concat(SUBS.filter(s => c[s.k] < s.band[0]));
+  const inBand = TRAITS.filter(tr => p[tr.k] >= tr.band[0] && p[tr.k] <= tr.band[1]).length;
+  const rec = total >= 75 && below.length <= 1 ? 'ok' : total >= 65 ? 'wa' : 'ba';
+  return (t._s = { p, c, p5, ci, total, below, inBand, rec });
+}
+const ICON = {
+  ok: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.8 8.2l2.1 2.1 4.3-4.6" stroke="var(--surface)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  wa: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5L15 14H1z" fill="currentColor"/><path d="M8 6v3.6M8 11.6v.1" stroke="var(--surface)" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  ba: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="var(--surface)" stroke-width="1.8" stroke-linecap="round"/></svg>'
+};
+const RECTXT = { ok: 'Recomendado para entrevista', wa: 'Revisar antes de avanzar', ba: 'No recomendado' };
+const status = r => `<span class="status ${r}">${ICON[r]}${RECTXT[r]}</span>`;
+
+/* ---------- gráficas ---------- */
+function radar(s, size = 320) {
+  const cx = size / 2, cy = size / 2, R = size / 2 - 62, N = TRAITS.length;
+  const ang = i => (-90 + i * 360 / N) * Math.PI / 180;
+  const pt = (v, i) => [cx + Math.cos(ang(i)) * R * v / 100, cy + Math.sin(ang(i)) * R * v / 100];
+  const poly = vals => vals.map((v, i) => pt(v, i).map(n => n.toFixed(1)).join(',')).join(' ');
+  const ring = vals => 'M' + vals.map((v, i) => pt(v, i).map(n => n.toFixed(1)).join(',')).join('L') + 'Z';
+  let g = '';
+  [25, 50, 75, 100].forEach(l => { g += `<polygon points="${poly(TRAITS.map(() => l))}" fill="none" stroke="var(--grid)" stroke-width="1"/>`; });
+  TRAITS.forEach((_, i) => { const [x, y] = pt(100, i); g += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--grid)" stroke-width="1"/>`; });
+  g += `<path d="${ring(TRAITS.map(t => t.band[1]))} ${ring(TRAITS.map(t => t.band[0]))}" fill="var(--band)" fill-rule="evenodd" opacity=".9"><title>Rango ideal del cargo</title></path>`;
+  const vals = TRAITS.map(t => s.p[t.k]);
+  g += `<polygon points="${poly(vals)}" fill="var(--violet)" fill-opacity=".16" stroke="var(--violet)" stroke-width="2" stroke-linejoin="round"/>`;
+  TRAITS.forEach((t, i) => {
+    const v = vals[i], [x, y] = pt(v, i), lo = v < t.band[0];
+    g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${lo ? 'var(--warn)' : 'var(--violet)'}" stroke="var(--surface)" stroke-width="2"/>`;
+    g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="transparent" data-tip="<b>${t.n}: ${v}</b><br>Rango ideal ${t.band[0]}–${t.band[1]}${lo ? '<br>Por debajo del rango' : ''}"/>`;
+    const [lx, ly] = pt(100, i).map((n, j) => n + (j ? Math.sin(ang(i)) : Math.cos(ang(i))) * 16);
+    const anchor = Math.abs(lx - cx) < 8 ? 'middle' : lx > cx ? 'start' : 'end';
+    const dy = ly < cy - R * 0.6 ? -14 : ly > cy + R * 0.4 ? 4 : -4;
+    g += `<text x="${lx.toFixed(1)}" y="${(ly + dy).toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="700" fill="var(--ink)">${t.n}</text>`;
+    g += `<text x="${lx.toFixed(1)}" y="${(ly + dy + 15).toFixed(1)}" text-anchor="${anchor}" font-size="11.5" fill="var(--muted)" class="num">${v} · eje ${t.pda.toLowerCase()}</text>`;
+  });
+  return `<svg class="radar" viewBox="-70 -6 ${size + 140} ${size + 6}" role="img" aria-label="Perfil del candidato frente al rango ideal del cargo">${g}</svg>`;
+}
+function meter(name, sub, v, band, why, tag = '') {
+  const lo = v < band[0];
+  return `<div class="meter"><div class="lb"><b>${name}${tag}</b><span>${sub}</span></div>
+    <div class="track" data-tip="<b>${name}: ${v}</b><br>Rango ideal ${band[0]}–${band[1]}${lo ? '<br>Por debajo del rango' : ''}"><span class="band" style="left:${band[0]}%;width:${band[1] - band[0]}%"></span><span class="fill${lo ? ' lo' : ''}" style="width:${v}%"></span></div>
+    <span class="v num">${v}</span>${why ? `<div class="why">${why}</div>` : ''}</div>`;
+}
+const legendBand = `<div class="legend"><span><i style="background:var(--band)"></i>Rango ideal del cargo</span><span><i style="background:var(--violet)"></i>Resultado</span><span><i style="background:var(--warn)"></i>Por debajo del rango</span></div>`;
+function sitStrip(t) {
+  return `<div class="sit">${SIT.map((s, i) => { const r = t.R[i]; return `<div class="${QCLS[r]}" data-tip="<b>${i + 1}. ${esc(s[0])}</b><br>Respondió: ${esc(s[2][r])}<br>Calidad: ${QUAL[r]}">${i + 1}</div>`; }).join('')}</div>
+  <div class="legend">${QUAL.map((q, i) => `<span><i class="${QCLS[i]}"></i>${q}</span>`).join('')}</div>`;
+}
+
+/* ---------- tablero ---------- */
+let sel = 'C-0001', tab = 'pruebas', view = 'board';
+function chipFor(c) {
+  if (c.test) { const s = score(c.test); return `<span class="chip ${s.rec === 'ok' ? 'ok' : s.rec === 'wa' ? 'wa' : 'ba'} num">Prueba ${s.total}/100</span>`; }
+  if (c.sent) return '<span class="chip vi">Prueba enviada · pendiente</span>';
+  if (c.cvMissing) return '<span class="chip wa">Falta hoja de vida</span>';
+  if (c.why) return '<span class="chip ba">No cumple</span>';
+  return '';
+}
+function sparkFor(c) {
+  if (!c.test) return '';
+  const s = score(c.test);
+  return `<div class="mini"><div class="spark" aria-hidden="true">${TRAITS.map(t => `<i class="${s.p[t.k] < t.band[0] ? 'lo' : ''}" style="height:${Math.max(3, s.p[t.k] * 0.22)}px"></i>`).join('')}</div><span>${s.inBand}/5 rasgos en rango</span></div>`;
+}
+function renderBoard() {
+  const b = document.getElementById('board');
+  b.innerHTML = STAGES.map(([st, col]) => {
+    const list = C.filter(c => c.st === st);
+    return `<div class="col" style="--c:${col}"><div class="col-h"><span>${st}</span><span class="n num">${list.length}</span></div>` +
+      list.map(c => `<button type="button" class="kcard${c.id === sel ? ' sel' : ''}" data-id="${c.id}" aria-pressed="${c.id === sel}">
+        <div class="who"><div class="ini">${ini(c.n)}</div><div><b>${esc(c.n)}</b><span>${c.id}</span></div></div>
+        <div class="chips"><span class="chip">${c.src}</span>${chipFor(c)}${c.voice ? `<span class="chip ok num">Voz ${c.voice.toFixed(1).replace('.', ',')}</span>` : ''}</div>
+        ${sparkFor(c)}
+        <div class="meta"><span>Formulario ${c.f} %</span><span>${c.ing}</span></div><div class="bar"><i style="width:${c.f}%"></i></div>
+      </button>`).join('') + '</div>';
+  }).join('');
+  b.querySelectorAll('.kcard').forEach(k => k.addEventListener('click', () => { sel = k.dataset.id; tab = 'pruebas'; renderBoard(); renderFicha(); }));
+}
+function pruebas(c) {
+  if (!c.test) {
+    if (c.sent) return `<div class="empty"><b>Prueba enviada, pendiente de respuesta</b><span>La plantilla con el enlace salió por WhatsApp el ${c.sent}. Cuando la presente, el resultado aparece aquí.</span><button class="btn" type="button" disabled>Reenviar enlace</button></div>`;
+    if (c.cvMissing) return `<div class="empty"><b>Aún no se envía la prueba</b><span>Cumple los requisitos, pero no ha cargado la hoja de vida. Al cargarla pasa a «Prueba psicométrica» y recibe el enlace.</span></div>`;
+    if (c.why) return `<div class="empty"><b>No aplica</b><span>No cumple requisitos de la vacante (${esc(c.why)}).</span></div>`;
+    return `<div class="empty"><b>Sin prueba todavía</b><span>Primero debe completar el formulario y cargar la hoja de vida.</span></div>`;
+  }
+  const s = score(c.test);
+  return `<div class="hero"><div><div class="lbl">Puntaje global</div><div class="big num">${s.total}<small> /100</small></div></div>${status(s.rec)}</div>
+  <p class="note">Completada el ${c.test.done} · PERFIL 5 <b class="num">${s.p5}</b> · CIERRE <b class="num">${s.ci}</b> · ${s.inBand} de 5 rasgos en el rango ideal</p>
+  ${radar(s, 300)}
+  <div class="meters">${TRAITS.map(t => meter(t.n, 'Eje PDA: ' + t.pda, s.p[t.k], t.band)).join('')}</div>
+  ${legendBand}
+  <div><div class="lbl" style="font-size:12px;color:var(--muted);font-weight:600;margin-bottom:4px">CIERRE · 10 situaciones de venta</div>${sitStrip(c.test)}</div>
+  <button class="btn" type="button" data-open="${c.id}">Ver informe completo</button>`;
+}
+function resumen(c) {
+  const s = c.test ? score(c.test) : null;
+  return `<div class="kv"><span>Código</span><b class="num">${c.id}</b><span>Teléfono</span><b class="num">${c.tel}</b><span>Ciudad</span><b>${c.city || 'Manizales'}</b>
+  <span>Fuente</span><b>${c.src}</b><span>Etapa</span><b>${c.st}</b><span>Formulario</span><b class="num">${c.f} %</b>
+  <span>Prueba psicométrica</span><b class="num">${s ? s.total + '/100' : c.sent ? 'Pendiente' : '—'}</b>
+  <span>Recomendación</span><b>${s ? RECTXT[s.rec] : '—'}</b>
+  <span>Entrevista IA de voz</span><b class="num">${c.voice ? c.voice.toFixed(1).replace('.', ',') + '/10' : '—'}</b></div>`;
+}
+function voz(c) {
+  if (!c.voice) return `<div class="empty"><b>Sin llamada todavía</b><span>${c.st === 'Entrevista telefónica IA' ? 'El asistente de voz llama al candidato y deja aquí la transcripción y la nota.' : 'La entrevista telefónica se hace después de la prueba psicométrica.'}</span></div>`;
+  return `<div class="kv"><span>Estado</span><b>Completa</b><span>Nota ponderada</span><b class="num">${c.voice.toFixed(1).replace('.', ',')}/10</b></div>
+  <div class="read"><b>Resumen de la llamada</b><ul><li>Explica con claridad qué es un seguro de vida.</li><li>Ante «no necesito seguro», pregunta y propone sin presionar.</li><li>Disponibilidad presencial confirmada.</li></ul></div>`;
+}
+function actividad(c) {
+  const ev = [[c.ing, 'Postulación recibida desde ' + c.src]];
+  if (c.f) ev.push([c.ing, c.why ? 'Movido por regla «No cumple requisitos → No cumple»' : 'Movido por regla «Cumple requisitos → Apto»']);
+  if (c.sent) ev.push([c.sent, 'Plantilla «prueba_psicometrica_apto» enviada por WhatsApp']);
+  if (c.test) ev.push([c.test.done, 'Pruebas PERFIL 5 y CIERRE completadas · ' + score(c.test).total + '/100']);
+  if (c.voice) ev.push(['', 'Entrevista telefónica IA completa · nota ' + c.voice.toFixed(1).replace('.', ',')]);
+  if (c.st === 'Contratado') ev.push(['', 'Movido a Contratado por el equipo de selección']);
+  return `<div class="log">${ev.reverse().map(([d, t]) => `<div>${esc(t)}<span>${d || 'Después'}</span></div>`).join('')}</div>`;
+}
+function renderFicha() {
+  const c = C.find(x => x.id === sel);
+  const tabs = [['resumen', 'Resumen'], ['pruebas', 'Pruebas psicométricas'], ['voz', 'IA de voz'], ['actividad', 'Actividad']];
+  const body = { resumen, pruebas, voz, actividad }[tab](c);
+  document.getElementById('ficha').innerHTML = `<div class="f-head"><div class="ini">${ini(c.n)}</div><div><h2>${esc(c.n)}</h2><p>Consultor(a) en Protección · ${c.st}</p></div></div>
+  <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" class="tab${k === tab ? ' on' : ''}" aria-selected="${k === tab}" data-t="${k}">${l}</button>`).join('')}</div>
+  <div class="pane">${body}</div>`;
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { tab = t.dataset.t; renderFicha(); }));
+}
+
+/* ---------- comparativo ---------- */
+function renderCmp() {
+  const done = C.filter(c => c.test).sort((a, b) => score(b.test).total - score(a.test).total);
+  const pend = C.filter(c => c.sent);
+  const cell = (v, band) => `<td class="${seq(v)} num${v < band[0] ? ' lo' : ''}">${v}</td>`;
+  const rows = done.map((c, i) => { const s = score(c.test);
+    return `<tr tabindex="0" data-open="${c.id}"><td class="name">${i + 1}. ${esc(c.n)}<small>${c.st}</small></td>
+      <td class="${seq(s.total)} num">${s.total}</td>${TRAITS.map(t => cell(s.p[t.k], t.band)).join('')}${SUBS.map(sb => cell(s.c[sb.k], sb.band)).join('')}<td class="st">${status(s.rec)}</td></tr>`; }).join('') +
+    pend.map(c => `<tr><td class="name">${esc(c.n)}<small>${c.st}</small></td><td class="pend" colspan="9">Prueba enviada, pendiente de respuesta</td><td class="st"></td></tr>`).join('');
+  document.getElementById('vCmp').innerHTML = `<h2>Comparativo de resultados</h2><p>${done.length} candidatos presentaron las pruebas. Ordenados por puntaje global; haz clic en una fila para abrir su informe.</p>
+  <div class="tscroll"><table class="cmp"><thead>
+    <tr><th></th><th></th><th class="grp" colspan="5">PERFIL 5 · conducta laboral</th><th class="grp" colspan="3">CIERRE · juicio comercial</th><th></th></tr>
+    <tr><th style="text-align:left">Candidato</th><th>Global</th>${TRAITS.map(t => `<th>${t.n}</th>`).join('')}${SUBS.map(s => `<th>${s.n}</th>`).join('')}<th style="text-align:left">Recomendación</th></tr>
+  </thead><tbody>${rows}</tbody></table></div>
+  <div class="legend"><span><i class="q1"></i>Menos de 60</span><span><i class="q2"></i>60 a 74</span><span><i class="q3"></i>75 a 89</span><span><i class="q4"></i>90 o más</span><span><i style="background:none;box-shadow:inset 0 0 0 2px var(--warn)"></i>Por debajo del rango ideal del cargo</span></div>
+  <p class="note">Rangos ideales usados en la demo: responsabilidad y sociabilidad desde 70; estabilidad emocional desde 65; cooperación 55–95; apertura al cambio desde 60; cada subescala de CIERRE desde 67. Se ajustan con MetLife.</p>`;
+  document.querySelectorAll('#vCmp tr[data-open]').forEach(r => { r.addEventListener('click', () => openReport(r.dataset.open)); r.addEventListener('keydown', e => { if (e.key === 'Enter') openReport(r.dataset.open); }); });
+}
+
+/* ---------- informe ---------- */
+let lastFocus = null;
+function openReport(id) {
+  const c = C.find(x => x.id === id), t = c.test, s = score(t);
+  const strong = TRAITS.filter(tr => s.p[tr.k] >= 80).map(tr => tr.t[2]).concat(SUBS.filter(sb => s.c[sb.k] >= 90).map(sb => sb.n + ': elige la respuesta más adecuada en casi todas las situaciones.')).slice(0, 4);
+  const weak = s.below.map(x => (x.t ? x.t[0] : x.n + ': respuestas por debajo de lo esperado.'));
+  const qs = s.below.map(x => x.q).concat(s.below.length < 2 ? [SUBS[0].q] : []).slice(0, 3);
+  const ov = document.getElementById('ovl');
+  ov.innerHTML = `<article class="rep">
+    <header class="rep-top"><div><div class="brand">ContratAndo.<small>Informe de evaluación · confidencial</small></div>
+      <h2 id="repTitle">${esc(c.n)}</h2><p>Consultor(a) en Protección · MetLife Colombia · Manizales · completada el ${t.done}</p></div>
+      <div class="rep-actions"><button type="button" class="pri" id="prBtn">Descargar PDF</button><button type="button" id="clBtn">Cerrar</button></div></header>
+    <div class="rep-body">
+      <section class="kpis">
+        <div class="kpi main"><span class="lbl">Puntaje global</span><span class="val num">${s.total}<small> /100</small></span>${status(s.rec)}</div>
+        <div class="kpi"><span class="lbl">PERFIL 5</span><span class="val num">${s.p5}<small> /100</small></span><span class="note">Conducta laboral</span></div>
+        <div class="kpi"><span class="lbl">CIERRE</span><span class="val num">${s.ci}<small> /100</small></span><span class="note">Juicio comercial</span></div>
+        <div class="kpi"><span class="lbl">Rasgos en rango ideal</span><span class="val num">${s.inBand}<small> de 5</small></span><span class="note">Perfil del cargo</span></div>
+      </section>
+      <section class="sec"><h3>Perfil de conducta laboral · PERFIL 5</h3><p class="sub">20 frases sobre cómo actúa en el trabajo. Cada rasgo va de 0 a 100; la franja muestra el rango ideal para el cargo.</p>
+        <div class="two"><div>${radar(s, 320)}<div class="legend" style="justify-content:center;margin-top:6px"><span><i style="background:var(--band)"></i>Rango ideal</span><span><i class="ln" style="background:var(--violet)"></i>Candidato</span></div></div>
+        <div class="meters">${TRAITS.map(tr => { const v = s.p[tr.k], L = lvlIdx(v); return meter(tr.n, 'Eje PDA: ' + tr.pda, v, tr.band, tr.t[L], `<span class="lvl">${LVL[L]}</span>`); }).join('')}${legendBand}</div></div></section>
+      <section class="sec card"><h3>Juicio comercial · CIERRE</h3><p class="sub">10 situaciones reales de venta. Se califica qué tan adecuada es la reacción que eligió en cada una.</p>
+        <div class="meters" style="margin-bottom:14px">${SUBS.map(sb => meter(sb.n, SIT.map((x, i) => x[1] === sb.k ? i + 1 : 0).filter(Boolean).length + ' situaciones', s.c[sb.k], sb.band)).join('')}</div>
+        ${sitStrip(t)}
+        <details><summary>Ver las 10 situaciones y lo que respondió</summary><ol class="sit-list">${SIT.map((x, i) => { const r = t.R[i]; return `<li><span class="n ${QCLS[r]}">${i + 1}</span><div><b>${esc(x[0])}</b><br><span>${esc(x[2][r])}</span></div><em>${QUAL[r]}</em></li>`; }).join('')}</ol></details></section>
+      <section class="cols3">
+        <div class="box g"><h4>${ICON.ok.replace('<svg', '<svg width="15" height="15"')}Fortalezas</h4><ul>${(strong.length ? strong : ['Resultados parejos, sin rasgos destacados.']).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="box w"><h4>${ICON.wa.replace('<svg', '<svg width="15" height="15"')}Para profundizar</h4><ul>${(weak.length ? weak : ['Todos los rasgos están dentro del rango ideal del cargo.']).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="box v"><h4>Preguntas para la entrevista</h4><ul>${qs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      </section>
+      <section class="sec"><h3>Lectura en ejes del PDA</h3><p class="sub">Para el equipo que hoy trabaja con PDA. Correspondencia aproximada: son pruebas distintas.</p>
+        <table class="pda"><thead><tr><th>Eje del PDA</th><th>Rasgo en ContratAndo</th><th style="text-align:right">Puntaje</th><th>Nivel</th></tr></thead><tbody>
+        ${TRAITS.map(tr => `<tr><td>${tr.pda}</td><td>${tr.n}</td><td class="num">${s.p[tr.k]}</td><td>${LVL[lvlIdx(s.p[tr.k])]}</td></tr>`).join('')}</tbody></table></section>
+      <footer class="foot"><span>Puntaje global: promedio de PERFIL 5 y CIERRE. Recomendado: global de 75 o más y como máximo un rasgo por debajo del rango ideal.</span>
+        <span>Las pruebas apoyan la decisión; no la reemplazan. El resultado se combina con la entrevista y la verificación de requisitos.</span>
+        <span>Simulación para MetLife Colombia con respuestas de candidatos de prueba. ContratAndo by DesarrollAndo.</span></footer>
+    </div></article>`;
+  lastFocus = document.activeElement;
+  ov.hidden = false; document.body.style.overflow = 'hidden';
+  document.getElementById('clBtn').addEventListener('click', closeReport);
+  document.getElementById('prBtn').addEventListener('click', () => { ov.querySelectorAll('details').forEach(d => d.open = true); window.print(); });
+  document.getElementById('clBtn').focus();
+}
+function closeReport() { const ov = document.getElementById('ovl'); ov.hidden = true; ov.innerHTML = ''; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+document.getElementById('ovl').addEventListener('click', e => { if (e.target.id === 'ovl') closeReport(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('ovl').hidden) closeReport(); });
+document.addEventListener('click', e => { const b = e.target.closest('button[data-open]'); if (b) openReport(b.dataset.open); });
+
+/* ---------- vistas, tooltip y tema ---------- */
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  view = b.dataset.v;
+  document.querySelectorAll('.seg button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+  document.getElementById('vBoard').hidden = view !== 'board';
+  document.getElementById('vCmp').hidden = view !== 'cmp';
+  document.getElementById('crumbView').textContent = view === 'board' ? 'Kanban' : 'Resultados de pruebas';
+  if (view === 'cmp') renderCmp();
+}));
+const tip = document.getElementById('tip');
+document.addEventListener('pointerover', e => { const el = e.target.closest('[data-tip]'); if (!el) { tip.style.opacity = 0; return; } tip.innerHTML = el.getAttribute('data-tip'); tip.style.opacity = 1; });
+document.addEventListener('pointermove', e => { if (tip.style.opacity !== '1') return; const w = tip.offsetWidth, h = tip.offsetHeight; let x = e.clientX + 14, y = e.clientY + 14; if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y + h > innerHeight - 8) y = e.clientY - h - 14; tip.style.left = x + 'px'; tip.style.top = y + 'px'; });
+document.addEventListener('pointerout', e => { if (e.target.closest('[data-tip]') && !e.relatedTarget?.closest?.('[data-tip]')) tip.style.opacity = 0; });
+
+renderBoard(); renderFicha();
+const root = document.documentElement, tb = document.getElementById('themeBtn');
+const isDark = () => root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+const lbl = () => { tb.textContent = isDark() ? 'Modo claro' : 'Modo oscuro'; };
+tb.addEventListener('click', () => { root.setAttribute('data-theme', isDark() ? 'light' : 'dark'); lbl(); });
+lbl();
+</script>
