@@ -216,6 +216,10 @@ table.map2 { border-collapse: collapse; width: 100%; font-size: 15px; background
 .lines .per { font-size: 13px }
 .num { font-variant-numeric: tabular-nums }
 
+.opt3 { flex: 1; background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 26px 28px; display: flex; flex-direction: column; gap: 12px }
+.opt3 .num { font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: var(--violet) }
+.opt3 h3 { font-size: 24px } .opt3 p { font-size: 16px; color: var(--muted); line-height: 1.5 }
+.opt3 .pr { margin-top: auto; font-size: 40px; font-weight: 800; letter-spacing: -1px; color: var(--deep) } .opt3 .pr small { font-size: 16px; font-weight: 700; color: var(--muted); letter-spacing: 0 }
 /* barra de control */
 #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); color: #C9C4E6; font-size: 13px }
 #bar button { background: #1E1B2E; border: 0; color: #fff; border-radius: 10px; padding: 8px 12px; font-weight: 700 }
@@ -249,7 +253,7 @@ table.map2 { border-collapse: collapse; width: 100%; font-size: 15px; background
   <div class="col" style="max-width:760px;gap:20px">
     <span class="kick">Propuesta para Lina Ospina · MetLife Colombia</span>
     <h1>Consultores en Protección, <span style="color:var(--lime)">de la pauta a la entrevista</span></h1>
-    <p class="lead" style="font-size:21px">El recorrido completo de un candidato en ContratAndo: desde que ve el anuncio hasta que su resultado de prueba llega a la ficha que revisa su gerente.</p>
+    <p class="lead" style="font-size:21px">El recorrido completo de un candidato en ContratAndo: desde que ve el anuncio hasta que llega, filtrado y con su PDA, a la entrevista con su gerente.</p>
   </div>
   <p style="font-size:14px;color:#C9C4E6">ContratAndo by DesarrollAndo · Meta Business Partner · Diciembre de 2026 · Usa ← → para avanzar</p>
   <img class="mascot" src="img/mascot.webp" alt="">
@@ -269,7 +273,7 @@ table.map2 { border-collapse: collapse; width: 100%; font-size: 15px; background
 </section>
 
 <!-- 3 Mapa -->
-<section class="s" data-notes="Este es el mapa: cada tarjeta lleva a su diapositiva. Los pasos 7, 8 y 9 (violeta) reemplazan el envío manual del PDA. Lo único que hace una persona de MetLife es la entrevista y la decisión.">
+<section class="s" data-notes="Este es el mapa: cada tarjeta lleva a su diapositiva. Los pasos 7, 8 y 9 (violeta) reemplazan el envío manual del PDA y las llamadas de filtro. Lo único que hace una persona de MetLife es la entrevista y la decisión.">
   <span class="kick">El recorrido completo</span>
   <h2>Nueve pasos, casi todos <span class="hl">sin que nadie intervenga</span></h2>
   <p class="lead" style="font-size:16px;margin-top:-8px">Toca un paso para ir directo a él.</p>
@@ -280,9 +284,9 @@ table.map2 { border-collapse: collapse; width: 100%; font-size: 15px; background
     <button class="mstep" data-go="whatsapp"><span class="n">4</span><div><b>Recibe la plantilla</b><span>Por WhatsApp, para completar su postulación.</span></div><span class="go">→</span></button>
     <button class="mstep" data-go="whatsapp"><span class="n">5</span><div><b>Conversa con Alex</b><span>El asistente de texto resuelve sus dudas.</span></div><span class="go">→</span></button>
     <button class="mstep" data-go="reglas"><span class="n">6</span><div><b>Pasa a «Apto»</b><span>Cumple requisitos y cargó la hoja de vida.</span></div><span class="go">→</span></button>
-    <button class="mstep key" data-go="pruebas"><span class="n">7</span><div><b>Recibe la prueba</b><span>Plantilla con el enlace, sin envío manual.</span></div><span class="go">→</span></button>
-    <button class="mstep key" data-go="celular"><span class="n">8</span><div><b>Presenta la prueba</b><span>Desde el celular, a su ritmo.</span></div><span class="go">→</span></button>
-    <button class="mstep key" data-go="resultados"><span class="n">9</span><div><b>Llega su resultado</b><span>Informe en la ficha y paso a la entrevista.</span></div><span class="go">→</span></button>
+    <button class="mstep key" data-go="whatsapp"><span class="n">7</span><div><b>Recibe sus enlaces</b><span>Plantilla con los enlaces de MetLife, incluido el PDA.</span></div><span class="go">→</span></button>
+    <button class="mstep key" data-go="whatsapp"><span class="n">8</span><div><b>Presenta su PDA</b><span>En la plataforma de MetLife, como hoy.</span></div><span class="go">→</span></button>
+    <button class="mstep key" data-go="tablero"><span class="n">9</span><div><b>Llega a la entrevista</b><span>Su gerente decide con la ficha completa.</span></div><span class="go">→</span></button>
   </div>
 </section>
 
@@ -347,7 +351,7 @@ table.map2 { border-collapse: collapse; width: 100%; font-size: 15px; background
 <!-- 7 Reglas -->
 <section class="s" id="reglas" data-notes="Estas son las reglas que ya configuramos en la vacante de demostración, con los requisitos que MetLife publica. Por confirmar: si un técnico o tecnólogo que todavía estudia cumple el requisito; por ahora queda para revisión manual. A la derecha, la pantalla real donde se configuran (clic para ampliar).">
   <span class="step">Paso 6 · El filtro</span>
-  <h2>Si cumple y cargó su hoja de vida, <span class="hl">pasa solo a la prueba</span></h2>
+  <h2>Si cumple y cargó su hoja de vida, <span class="hl">recibe solo sus enlaces</span></h2>
   <div class="row" style="align-items:stretch">
     <div class="col" style="flex:1">
       <div class="rule"><h3><span class="tag">Regla</span>Cumple requisitos → Apto</h3>
@@ -356,74 +360,11 @@ table.map2 { border-collapse: collapse; width: 100%; font-size: 15px; background
         <div class="cond">Vive en Manizales o su área metropolitana</div>
         <div class="cond">Disponibilidad presencial de tiempo completo</div>
         <div class="cond">Acepta ingreso variable por comisiones</div>
-        <div class="then">Formulario completo con hoja de vida → «Prueba psicométrica» y sale el enlace</div>
+        <div class="then">Formulario completo con hoja de vida → «Apto» y salen sus enlaces, incluido el del PDA</div>
       </div>
       <p style="font-size:14px;color:var(--muted)">Quien no cumple pasa a «No cumple» y queda en su base para otras vacantes. El mismo criterio para todos, en el instante en que termina el formulario.</p>
     </div>
     <div class="shot" style="flex:1.1" data-zoom="img/reglas.jpg"><img src="img/reglas.jpg" alt="Reglas automáticas en ContratAndo" style="object-fit:contain;background:#F5F4FA"><span class="tag real">Pantalla real · clic para ampliar</span></div>
-  </div>
-</section>
-
-<!-- 8 Pruebas -->
-<section class="s" id="pruebas" data-notes="Diez baterías con base científica. Para Consultor en Protección dejamos PERFIL 5 (conducta laboral) y CIERRE (juicio comercial). Toque cualquier batería para ver qué mide. La pantalla real muestra cómo se seleccionan para un cargo; el video explica la recomendación por nivel y área.">
-  <span class="step">Paso 7 · Las pruebas</span>
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px">
-    <h2 style="max-width:700px">Elegimos las pruebas <span class="hl">según el cargo</span></h2>
-    <div class="tabs" data-tabs="pr"><button class="on" data-p="pr-cat">Catálogo</button><button data-p="pr-real">Pantalla real</button><button data-p="pr-vid">Video real</button></div>
-  </div>
-  <div class="pane" id="pr-cat" style="flex:1;display:flex;gap:28px;min-height:0">
-    <div class="bats" style="flex:1.3;align-content:start" id="bats"></div>
-    <div class="col" style="flex:1"><div class="card" id="batInfo" style="flex:1"></div></div>
-  </div>
-  <div class="pane" id="pr-real" hidden style="flex:1;min-height:0"><div class="shot" style="height:100%" data-zoom="img/pruebas.jpg"><img src="img/pruebas.jpg" alt="Selección de pruebas en ContratAndo"><span class="tag real">Pantalla real · selección de pruebas</span></div></div>
-  <div class="pane" id="pr-vid" hidden style="flex:1;min-height:0;display:flex;justify-content:center"><video class="vid" style="height:100%;width:auto" controls preload="none" poster="../tutorial-contratando/p7.jpg" src="../tutorial-contratando/v7.mp4"></video></div>
-</section>
-
-<!-- 9 En el celular -->
-<section class="s dark" id="celular" data-notes="Responda en el celular: son preguntas reales de PERFIL 5 y una situación real de CIERRE. El candidato se identifica con su documento y su teléfono, así el resultado queda en su ficha. No ve su puntaje: el resultado lo recibe el equipo de selección.">
-  <span class="step">Paso 8 · La prueba</span>
-  <div class="row">
-    <div class="col" style="flex:1">
-      <h2>La presenta desde el celular, <span class="hl">en ContratAndo</span></h2>
-      <div class="pts">
-        <div class="pt">Se identifica con documento y teléfono: el resultado queda en su ficha.</div>
-        <div class="pt">PERFIL 5: 20 frases sobre cómo actúa en el trabajo. CIERRE: 10 situaciones de venta.</div>
-        <div class="pt">Unos 10 minutos, sin tiempo límite. Si se le corta, retoma donde iba.</div>
-        <div class="pt">No ve su puntaje: el informe lo recibe el equipo de selección.</div>
-      </div>
-      <div class="ctl"><span class="tag real">Preguntas reales de la prueba · responda aquí</span></div>
-    </div>
-    <div class="phone"><div class="screen" id="evPhone"><div class="notch"></div></div></div>
-  </div>
-</section>
-
-<!-- 10 Resultados -->
-<section class="s dark" id="resultados" data-notes="Esta es la propuesta de cómo se ven los resultados. Use «Comparar resultados» para ver a los seis candidatos de prueba lado a lado y haga clic en uno para abrir su informe con gráficas, fortalezas, puntos para profundizar y preguntas para la entrevista. Las respuestas son las que dieron los candidatos de prueba en la vacante de demostración.">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
-    <div class="col" style="gap:8px"><span class="step">Paso 9 · El resultado</span><h2 style="font-size:34px">El informe llega a la ficha, <span class="hl">listo para la entrevista</span></h2></div>
-    <a class="btn lime" href="resultados.html" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a>
-  </div>
-  <iframe class="frame" data-src="resultados.html" title="Resultados de las pruebas de los candidatos de demostración" loading="lazy"></iframe>
-</section>
-
-<!-- 11 PDA -->
-<section class="s" id="pda" data-notes="En la propuesta, las plantillas de WhatsApp llevan los enlaces de MetLife, incluido el de su PDA: no tienen que cambiar la prueba que ya tienen calibrada. Nuestra prueba queda como alternativa por si más adelante quieren el informe dentro de ContratAndo. Que el resultado del PDA vuelva solo a ContratAndo requiere acceso a su API y un desarrollo nuestro: lo evaluamos con ellos.">
-  <span class="kick">Su PDA, sin cambiar nada</span>
-  <h2>El candidato apto recibe <span class="hl">el enlace de su PDA</span> por WhatsApp</h2>
-  <div class="row" style="align-items:flex-start">
-    <div class="col" style="flex:1.2">
-      <table class="map2"><tr><th>Eje del PDA</th><th>Cómo lo leemos en ContratAndo</th></tr>
-        <tr><td>Riesgo</td><td>Apertura al cambio + iniciativa comercial</td></tr>
-        <tr><td>Extroversión</td><td>Sociabilidad</td></tr>
-        <tr><td>Paciencia</td><td>Cooperación</td></tr>
-        <tr><td>Norma</td><td>Responsabilidad</td></tr>
-        <tr><td>Autocontrol</td><td>Estabilidad emocional</td></tr></table>
-      <p style="font-size:13px;color:var(--muted)">Correspondencia aproximada por rasgos, por si algún día quieren comparar: son pruebas distintas.</p>
-    </div>
-    <div class="col" style="flex:1">
-      <div class="opt2 b"><span class="num">INCLUIDO EN LA PROPUESTA</span><h3>Su PDA y sus enlaces</h3><p>Las plantillas para candidatos aptos llevan los enlaces que MetLife defina, incluido el de su prueba PDA. El resultado se consulta en su cuenta de PDA y se anota en la ficha.</p></div>
-      <div class="opt2"><span class="num">ALTERNATIVA</span><h3>Nuestra prueba equivalente</h3><p>Informe automático en la ficha, comparativo entre candidatos y paso de etapa por puntaje, sin salir de ContratAndo.</p></div>
-    </div>
   </div>
 </section>
 
@@ -435,29 +376,29 @@ table.map2 { border-collapse: collapse; width: 100%; font-size: 15px; background
     <div class="inc"><span class="ic">01</span><h3>Vacante con su perfil</h3><p>Formulario con los requisitos de MetLife: estudios, un año de experiencia continua, Manizales, disponibilidad presencial e ingreso variable. Hoja de vida obligatoria.</p></div>
     <div class="inc"><span class="ic">02</span><h3>Pauta en Meta, por nuestra cuenta</h3><p>Anuncios en Instagram y Facebook para Manizales, pagados por DesarrollAndo, y enlace de postulación propio para llegar a perfiles comerciales que no están en los portales.</p></div>
     <div class="inc"><span class="ic">03</span><h3>Filtro automático</h3><p>Reglas que separan a quien cumple de quien no, al instante y con el mismo criterio para todos. Los demás quedan en su base.</p></div>
-    <div class="inc key"><span class="ic">04</span><h3>WhatsApp con sus enlaces</h3><p>Plantillas automáticas: a quien llega, para completar la postulación; a los aptos, los enlaces de MetLife, incluido el de su prueba psicométrica.</p></div>
+    <div class="inc key"><span class="ic">04</span><h3>WhatsApp con sus enlaces</h3><p>Plantillas automáticas: a quien llega, para completar la postulación; a los aptos, los enlaces de MetLife, incluido el de su PDA.</p></div>
     <div class="inc"><span class="ic">05</span><h3>Asistente de texto</h3><p>Alex resuelve dudas a cualquier hora con la información de la vacante y pasa a una persona lo que no sabe.</p></div>
     <div class="inc"><span class="ic">06</span><h3>Tablero y ficha</h3><p>Cada candidato con su fuente, respuestas, hoja de vida, conversación e historial, listo para la entrevista con el gerente.</p></div>
   </div>
 </section>
 
 <!-- 13 Inversión -->
-<section class="s" id="inversion" data-notes="Dos cobros y nada más: el setup de la vacante, una sola vez, y el 25 % del salario básico por cada persona que MetLife contrate. Si no contratan a nadie, solo pagan el setup. Use la calculadora con el volumen que le digan: mueva la cantidad de consultores y, si el básico no es el mínimo, cámbielo.">
+<section class="s" id="inversion" data-notes="Dos cobros y nada más: el setup de la vacante, una sola vez, y $440.000 por cada persona que MetLife contrate (el 25,1 % de un mínimo). Si no contratan a nadie, solo pagan el setup. Use la calculadora con el volumen que le digan: mueva la cantidad de consultores.">
   <span class="kick">La propuesta · Inversión</span>
   <h2>Pagan el setup una vez, y el resto <span class="hl">solo cuando contratan</span></h2>
   <div class="row" style="align-items:stretch;gap:28px">
     <div class="col" style="flex:1;gap:14px">
       <div class="price"><span class="lbl">Setup de la vacante</span><span class="amt num">$500.000</span><span class="sub">Pago único por vacante. Incluye la configuración completa del servicio.</span><span class="sub" style="color:var(--deep);font-weight:700">La inversión en pauta de Meta la pagamos nosotros.</span></div>
-      <div class="price key"><span class="lbl">Por cada persona contratada</span><span class="amt num">25 %<small> del salario básico</small></span><span class="sub">Se cobra una sola vez, cuando la persona es contratada. Ejemplo con el salario mínimo de 2026 ($1.750.905): <b>$437.726</b> por contratado.</span></div>
-      <p class="fine">Valores en pesos colombianos. El 25 % se calcula sobre el salario básico mensual del contrato, sin comisiones ni auxilio de transporte. La pauta en Meta va por cuenta de DesarrollAndo. Los cobros de Meta por los mensajes de WhatsApp los paga MetLife directamente a Meta. Propuesta válida por 30 días.</p>
+      <div class="price key"><span class="lbl">Por cada persona contratada</span><span class="amt num">$440.000</span><span class="sub">Pago único, solo cuando la persona es contratada. Equivale al <b>25,1 %</b> de un salario mínimo de 2026 ($1.750.905).</span></div>
+      <p class="fine">Valores en pesos colombianos. La pauta en Meta va por cuenta de DesarrollAndo. Los cobros de Meta por los mensajes de WhatsApp los paga MetLife directamente a Meta. Propuesta válida por 30 días.</p>
     </div>
     <div class="calc">
       <h3>Calcule su inversión</h3>
       <label class="fld2"><span>Consultores contratados</span><div class="rng"><input type="range" id="cN" min="1" max="30" value="5"><b class="num" id="cNv">5</b></div></label>
-      <label class="fld2"><span>Salario básico mensual (COP)</span><input type="text" inputmode="numeric" id="cS" value="1.750.905"></label>
+      
       <div class="lines">
         <div><span>Setup de la vacante</span><b class="num">$500.000</b></div>
-        <div><span id="cLbl">5 contratados × $437.726</span><b class="num" id="cFee">$2.188.631</b></div>
+        <div><span id="cLbl">5 contratados × $440.000</span><b class="num" id="cFee">$2.200.000</b></div>
         <div class="tot"><span>Total</span><b class="num" id="cTot">$2.688.631</b></div>
         <div class="per"><span>Costo por contratado</span><b class="num" id="cPer">$537.726</b></div>
       </div>
@@ -466,7 +407,18 @@ table.map2 { border-collapse: collapse; width: 100%; font-size: 15px; background
   </div>
 </section>
 
-<!-- 14 Cierre -->
+<!-- 14 Opcionales -->
+<section class="s" id="opcionales" data-notes="Dos adicionales que no están incluidos y se cobran aparte, solo si MetLife los quiere. La prueba psicométrica la hacen ellos con su PDA; si algún día quieren centralizar todo en ContratAndo, se activa por vacante.">
+  <span class="kick">Opcionales · Costo adicional</span>
+  <h2>Si quieren, lo sumamos <span class="hl">a la misma plataforma</span></h2>
+  <div class="row" style="align-items:stretch;gap:20px">
+    <div class="opt3"><span class="num">ADICIONAL 1</span><h3>Entrevista con asistente de voz</h3><p>Un asistente con IA llama a cada candidato apto, hace las preguntas de filtro que ustedes definan y deja en su ficha la grabación, la transcripción y una nota. Su equipo solo atiende a quien la aprueba.</p><span class="pr num">$600 <small>por minuto de llamada</small></span></div>
+    <div class="opt3"><span class="num">ADICIONAL 2</span><h3>Pruebas psicométricas en ContratAndo</h3><p>Diez baterías con base científica. Para centralizar todo en una sola plataforma: el resultado llega a la ficha, se compara entre candidatos y el candidato avanza de etapa por puntaje.</p><span class="pr num">$20.000 <small>por persona que las presente</small></span></div>
+  </div>
+  <p class="fine">Hoy la prueba psicométrica la hace MetLife con su PDA y no hace falta cambiarla. Estos adicionales se activan solo si los solicitan.</p>
+</section>
+
+<!-- 15 Cierre -->
 <section class="s vio" data-notes="Cerrar pidiendo dos datos para arrancar: los enlaces de MetLife que van en las plantillas (portal y PDA) y cuántos consultores necesitan al mes en Manizales. Con la aprobación y el setup, en pocos días la vacante queda publicada. Ofrecer la demo en vivo sobre la vacante ya configurada.">
   <img class="wm" src="img/wordmark-white.svg" alt="ContratAndo">
   <div class="row" style="gap:56px">
@@ -558,8 +510,8 @@ function adStep(n) {
 adStep(0);
 
 /* ---- tablero simulado ---- */
-const COLS = [['Nuevo', '#94A3B8'], ['Apto', '#6C4DFF'], ['Prueba psicométrica', '#0E8A5F'], ['Entrevista telefónica IA', '#4A2FE0']];
-const base = { 'Nuevo': [['Andrés Ríos', 'Meta · hace 3 min', 'Formulario 70 %']], 'Apto': [['Julián Mejía', 'Falta hoja de vida', 'Cumple requisitos']], 'Prueba psicométrica': [['Paola Ortiz', 'Enlace enviado', 'Pendiente']], 'Entrevista telefónica IA': [['Sebastián Cano', 'Prueba 87/100', 'Recomendado', 'ok']] };
+const COLS = [['Nuevo', '#94A3B8'], ['Apto', '#6C4DFF'], ['Enlaces enviados', '#0E8A5F'], ['Entrevista con gerente', '#A35A00']];
+const base = { 'Nuevo': [['Andrés Ríos', 'Meta · hace 3 min', 'Formulario 70 %']], 'Apto': [['Julián Mejía', 'Falta hoja de vida', 'Cumple requisitos']], 'Enlaces enviados': [['Paola Ortiz', 'Enlaces enviados', 'PDA pendiente']], 'Entrevista con gerente': [['Sebastián Cano', 'PDA presentado', 'Lista para entrevista', 'ok']] };
 let kbState, kbT = [];
 function kbRender(hl) {
   document.getElementById('kb').innerHTML = COLS.map(([c, col]) => `<div class="kc" style="--c:${col}"><h4><span>${c}</span><span>${kbState[c].length}</span></h4>${kbState[c].map(k => `<div class="kcard${k[0] === hl ? ' new' : ''}"><b>${k[0]}</b><span>${k[1]}</span><br><span class="chip${k[3] ? ' ' + k[3] : ''}">${k[2]}</span></div>`).join('')}</div>`).join('');
@@ -572,8 +524,8 @@ function kbGo() {
     [0, () => { kbState['Nuevo'].unshift(['Laura Gómez', 'Meta · hace 2 s', 'Formulario 0 %']); msg('Llega desde el formulario de Meta y sale la plantilla de bienvenida.'); }],
     [1800, () => { kbState['Nuevo'][0] = ['Laura Gómez', 'Meta · formulario completo', 'Formulario 100 %']; msg('Completa el formulario y carga su hoja de vida.'); }],
     [3600, () => { kbState['Nuevo'].shift(); kbState['Apto'].unshift(['Laura Gómez', 'Regla: cumple requisitos', 'Cumple requisitos']); msg('Regla «Cumple requisitos → Apto».'); }],
-    [5400, () => { kbState['Apto'].shift(); kbState['Prueba psicométrica'].unshift(['Laura Gómez', 'Enlace enviado por WhatsApp', 'Prueba enviada']); msg('Hoja de vida cargada: pasa a la prueba y sale el enlace.'); }],
-    [7600, () => { kbState['Prueba psicométrica'][0] = ['Laura Gómez', 'Prueba completada', 'Prueba 88/100', 'ok']; msg('Presenta la prueba y el resultado queda en su ficha. Nadie tuvo que intervenir.'); document.getElementById('kbGo').disabled = false; }]
+    [5400, () => { kbState['Apto'].shift(); kbState['Enlaces enviados'].unshift(['Laura Gómez', 'Enlaces enviados por WhatsApp', 'PDA pendiente']); msg('Hoja de vida cargada: salen sus enlaces, incluido el del PDA.'); }],
+    [7600, () => { kbState['Enlaces enviados'].shift(); kbState['Entrevista con gerente'].unshift(['Laura Gómez', 'PDA presentado', 'Lista para entrevista', 'ok']); msg('Presenta su PDA y queda lista para la entrevista. Nadie tuvo que llamarla ni enviarle nada.'); document.getElementById('kbGo').disabled = false; }]
   ];
   steps.forEach(([t, f]) => kbT.push(setTimeout(() => { f(); kbRender('Laura Gómez'); }, t)));
 }
@@ -587,9 +539,9 @@ const WA = [
   { ev: ['Llega a «Nuevo»', 'Sale sola la plantilla de bienvenida'], m: [['sys', 'Hoy'], ['in', '<b class="ttl">Completa tu postulación</b>Hola, Laura 👋 Recibimos tu interés en la vacante <b>Consultor(a) en Protección</b> en Manizales. Para seguir, completa tu postulación y carga tu hoja de vida.<span class="ft">ContratAndo · Selección</span><span class="btnw">↗ Completar postulación</span>']] },
   { ev: ['Alex responde dudas', 'Solo con la información de la vacante'], m: [['me', '¿El salario es fijo?'], ['in', 'La compensación incluye comisiones sin límite, bonificaciones y primas extralegales. El detalle te lo explican en la entrevista 😊']] },
   { ev: ['Formulario completo', 'Regla «Cumple requisitos → Apto»'], m: [['me', 'Ya llené el formulario pero no cargué la hoja de vida 😅'], ['in', '¡Tranquila! Cárgala aquí y sigues en el proceso: <a>contratando.desarrollandoando.com/hoja-de-vida/ejramm</a>']] },
-  { ev: ['Hoja de vida cargada', 'Pasa a «Prueba psicométrica»'], m: [['me', '¡Listo, ya la cargué!']] },
-  { ev: ['Sale la plantilla de la prueba', 'prueba_psicometrica_apto, sin envío manual'], m: [['in', '<b class="ttl">Siguiente paso de tu postulación</b>Hola, Laura. Revisamos tu postulación y cumples los requisitos 🎯 El siguiente paso es una prueba en línea sobre tu estilo de trabajo y tu forma de vender. Toma unos 10 minutos.<span class="ft">ContratAndo · Proceso de selección</span><span class="btnw">↗ Hacer la prueba</span>']] },
-  { ev: ['Resultado en la ficha', 'Informe listo para el gerente'], m: [['me', '¡Ya la terminé!'], ['in', '¡Gracias, Laura! El equipo de selección revisa tu resultado y te contacta por este medio.']] }
+  { ev: ['Hoja de vida cargada', 'Pasa a «Apto»'], m: [['me', '¡Listo, ya la cargué!']] },
+  { ev: ['Salen sus enlaces', 'Plantilla con los enlaces de MetLife, incluido el PDA'], m: [['in', '<b class="ttl">Siguiente paso de tu postulación</b>Hola, Laura. Revisamos tu postulación y cumples los requisitos 🎯 El siguiente paso es tu prueba PDA de MetLife. Hazla desde aquí cuando puedas.<span class="ft">ContratAndo · Proceso de selección</span><span class="btnw">↗ Presentar mi PDA</span>']] },
+  { ev: ['Presentó su PDA', 'Lista para la entrevista con su gerente'], m: [['me', '¡Ya la terminé!'], ['in', '¡Gracias, Laura! El equipo de selección revisa tu resultado y te contacta por este medio.']] }
 ];
 let waI = 0;
 function tlRender() { document.getElementById('tl').innerHTML = WA.map((s, i) => `<div class="tl${i < waI - 1 ? ' done' : ''}${i === waI - 1 ? ' cur' : ''}"><span class="n">${i + 1}</span><div><b>${s.ev[0]}</b><span>${s.ev[1]}</span></div></div>`).join(''); }
@@ -603,57 +555,10 @@ function waReset() { waI = 0; document.getElementById('chat').innerHTML = ''; do
 document.getElementById('waNext').onclick = waNext; document.getElementById('waReset').onclick = waReset;
 waReset();
 
-/* ---- catálogo de baterías ---- */
-const BATS = [
-  ['B1', 'PATRÓN', 'Razonamiento abstracto y series', 'Cognitiva · 8 min', 'Mide la capacidad de encontrar reglas en patrones nuevos. Útil en cargos que aprenden procesos complejos.'],
-  ['B2', 'CIFRA', 'Razonamiento numérico aplicado', 'Cognitiva · 10 min', 'Cálculos y lectura de cifras del día a día: comisiones, porcentajes, cartera.'],
-  ['B3', 'VERBA', 'Comprensión verbal', 'Cognitiva · sin tiempo límite', 'Entender instrucciones y textos, y expresarse con precisión.'],
-  ['B4', 'EXACTA', 'Atención al detalle y velocidad', 'Cognitiva · 4 min', 'Detectar errores rápido. Clave en digitación, facturación y back office.'],
-  ['B5', 'PERFIL 5', 'Inventario de conducta laboral', 'Conductual · sin tiempo límite', '20 frases sobre cómo actúa en el trabajo. Mide responsabilidad, estabilidad emocional, sociabilidad, cooperación y apertura al cambio. Es la lectura más cercana a los ejes del PDA.', 1],
-  ['B6', 'ÍNTEGRA', 'Confiabilidad e integridad laboral', 'Conductual · sin tiempo límite', 'Actitud frente a normas, manejo de dinero e información.'],
-  ['B7', 'ARRAIGO', 'Trayectoria y permanencia', 'Conductual · sin tiempo límite', 'Señales de permanencia en el cargo: ayuda a bajar la rotación temprana.'],
-  ['B8', 'CONTACTO', 'Juicio situacional de servicio', 'Situacional · sin tiempo límite', 'Cómo reacciona ante clientes y compañeros en situaciones de servicio.'],
-  ['B9', 'CIERRE', 'Juicio situacional comercial', 'Situacional · sin tiempo límite', '10 situaciones reales de venta: objeciones de precio, «déjeme pensarlo», metas atrasadas, clientes que dejan de responder. Mide manejo de objeciones, iniciativa y cuidado de la relación.', 1],
-  ['B10', 'MANDO', 'Juicio situacional de liderazgo', 'Situacional · sin tiempo límite', 'Para coordinadores y jefes: delegar, corregir y sostener la meta del equipo.']
-];
-function batShow(i) {
-  const b = BATS[i];
-  document.querySelectorAll('.bat').forEach((x, k) => x.style.outline = k === i ? '3px solid var(--lime)' : '');
-  document.getElementById('batInfo').innerHTML = `<span class="num">${b[0]} · ${b[3].toUpperCase()}</span><h3 style="font-size:26px">${b[1]}</h3><p style="font-size:16px;color:var(--ink)">${b[2]}</p><p style="font-size:15px">${b[4]}</p>${b[5] ? '<span class="tag" style="align-self:flex-start;margin-top:auto">Seleccionada para Consultor(a) en Protección</span>' : '<span class="tag rec" style="align-self:flex-start;margin-top:auto">Disponible en el catálogo</span>'}`;
-}
-document.getElementById('bats').innerHTML = BATS.map((b, i) => `<button type="button" class="bat${b[5] ? ' on' : ''}" data-i="${i}"><span class="c">${b[0]}</span><div><b>${b[1]}</b><span>${b[2]}</span></div></button>`).join('');
-document.querySelectorAll('.bat').forEach(b => b.addEventListener('click', () => batShow(+b.dataset.i)));
-batShow(4);
-
-/* ---- prueba en el celular (preguntas reales) ---- */
-const EVQ = [
-  ['PERFIL 5', 1, 'Termino lo que empiezo, aunque se me alargue el día.', ['Nunca', 'Casi nunca', 'A veces', 'Casi siempre', 'Siempre']],
-  ['PERFIL 5', 9, 'Me acerco a hablar con personas que no conozco.', ['Nunca', 'Casi nunca', 'A veces', 'Casi siempre', 'Siempre']],
-  ['CIERRE', 2, 'El cliente dice: «Déjeme pensarlo y yo lo llamo». ¿Qué hace primero?', ['Pregunto qué necesita pensar y agendo fecha concreta', 'Agendo yo la próxima conversación antes de despedirme', 'Le dejo mis datos y espero', 'Insisto hasta que decida ahora']]
-];
-let evI = -1;
-function evRender() {
-  const p = document.getElementById('evPhone'), notch = '<div class="notch"></div>';
-  if (evI === -1) { p.innerHTML = notch + `<div class="ev"><b style="font-size:15px">Consultor(a) en Protección</b><span style="font-size:12px;color:var(--muted)">MetLife Colombia</span><p style="font-size:13px">Hola Laura, vas a presentar 2 evaluaciones:</p>
-    <div class="opt" style="cursor:default"><b>PERFIL 5</b><br><span style="color:var(--muted)">20 preguntas · sin tiempo límite</span></div><div class="opt" style="cursor:default"><b>CIERRE</b><br><span style="color:var(--muted)">10 preguntas · sin tiempo límite</span></div>
-    <p style="font-size:11.5px;color:var(--muted)">No hay respuestas buenas ni malas. Responde con sinceridad.</p><button class="btn" style="margin-top:auto" id="evStart">Comenzar</button></div>`;
-    document.getElementById('evStart').onclick = () => { evI = 0; evRender(); }; return; }
-  if (evI >= EVQ.length) { p.innerHTML = notch + `<div class="done-s"><i>✓</i><b style="font-size:16px">Listo, terminaste</b><span style="font-size:12.5px;color:#555">Tus respuestas quedaron registradas. El equipo de selección continuará con tu proceso.</span><button class="btn ghost" id="evAgain" style="margin-top:10px">Ver de nuevo</button></div>`;
-    document.getElementById('evAgain').onclick = () => { evI = -1; evRender(); }; return; }
-  const [t, n, q, o] = EVQ[evI], tot = t === 'CIERRE' ? 10 : 20;
-  p.innerHTML = notch + `<div class="ev"><div class="top"><span>${t}</span><span>${n}/${tot}</span></div><div class="prog"><i style="width:${n / tot * 100}%"></i></div>
-    <p class="q">${q}</p>${o.map(x => `<button type="button" class="opt">${x}</button>`).join('')}<span style="margin-top:auto;font-size:10.5px;color:var(--muted);text-align:center">Con la tecnología de ContratAndo</span></div>`;
-  p.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => { b.classList.add('sel'); setTimeout(() => { evI++; evRender(); }, 350); }));
-}
-evRender();
-
-
 /* ---- calculadora de inversión ---- */
 const fmt = v => '$' + Math.round(v).toLocaleString('es-CO');
 function calc() {
-  const n = +document.getElementById('cN').value;
-  const sal = +(document.getElementById('cS').value.replace(/\D/g, '')) || 0;
-  const fee = sal * 0.25, tot = 500000 + n * fee;
+  const n = +document.getElementById('cN').value, fee = 440000, tot = 500000 + n * fee;
   document.getElementById('cNv').textContent = n;
   document.getElementById('cLbl').textContent = n + (n === 1 ? ' contratado × ' : ' contratados × ') + fmt(fee);
   document.getElementById('cFee').textContent = fmt(n * fee);
@@ -661,9 +566,6 @@ function calc() {
   document.getElementById('cPer').textContent = fmt(tot / n);
 }
 document.getElementById('cN').addEventListener('input', calc);
-const cS = document.getElementById('cS');
-cS.addEventListener('input', calc);
-cS.addEventListener('blur', () => { const v = +(cS.value.replace(/\D/g, '')) || 0; cS.value = v.toLocaleString('es-CO'); calc(); });
 calc();
 
 go(Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
