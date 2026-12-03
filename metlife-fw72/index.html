@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>MetLife · ContratAndo</title>
+<title>Propuesta MetLife · ContratAndo</title>
 <style>
 @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(../assets/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(../assets/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
@@ -191,6 +191,31 @@ table.map2 { border-collapse: collapse; width: 100%; font-size: 15px; background
 .pil .k { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: var(--lime); margin-bottom: 6px }
 .pil p { font-size: 16px; color: #fff }
 
+
+/* propuesta */
+.incl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1 }
+.inc { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px }
+.inc .ic { font-size: 13px; font-weight: 800; color: var(--violet); letter-spacing: 1px }
+.inc p { font-size: 14.5px; color: var(--muted); line-height: 1.45 }
+.inc.key { background: var(--violet); border-color: var(--violet); color: #fff } .inc.key .ic { color: var(--lime) } .inc.key p { color: #EEEBFF }
+.price { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px }
+.price .lbl { font-size: 13px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--violet) }
+.price .amt { font-size: 46px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.1 }
+.price .amt small { font-size: 18px; font-weight: 700; letter-spacing: 0; color: var(--muted) }
+.price .sub { font-size: 15px; color: var(--muted) }
+.price.key { background: var(--ink); color: var(--paper); border-color: var(--ink) } .price.key .lbl { color: var(--lime) } .price.key .amt small, .price.key .sub { color: var(--muted-d) } .price.key b { color: var(--lime) }
+.fine { font-size: 12.5px; color: var(--muted); line-height: 1.5 }
+.calc { flex: 0.9; background: var(--soft); border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px }
+.calc h3 { font-size: 20px }
+.fld2 { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: var(--deep) }
+.fld2 input[type=text] { font: inherit; font-size: 18px; font-weight: 700; color: var(--ink); border: 1.5px solid #CFC6FF; border-radius: 10px; padding: 9px 12px; background: #fff; font-variant-numeric: tabular-nums }
+.rng { display: flex; gap: 12px; align-items: center } .rng input { flex: 1; accent-color: var(--violet) } .rng b { font-size: 22px; color: var(--ink); min-width: 32px; text-align: right }
+.lines { display: flex; flex-direction: column; gap: 8px; background: #fff; border-radius: 14px; padding: 14px 16px; font-size: 14.5px }
+.lines div { display: flex; justify-content: space-between; gap: 12px } .lines span { color: var(--muted) }
+.lines .tot { border-top: 1.5px solid var(--line); padding-top: 8px; font-size: 18px } .lines .tot span { color: var(--ink); font-weight: 800 } .lines .tot b { font-size: 24px; color: var(--deep) }
+.lines .per { font-size: 13px }
+.num { font-variant-numeric: tabular-nums }
+
 /* barra de control */
 #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); color: #C9C4E6; font-size: 13px }
 #bar button { background: #1E1B2E; border: 0; color: #fff; border-radius: 10px; padding: 8px 12px; font-weight: 700 }
@@ -222,7 +247,7 @@ table.map2 { border-collapse: collapse; width: 100%; font-size: 15px; background
 <section class="s cover" data-notes="Agradecer el tiempo. La idea: mostrar con su vacante real de Consultor en Protección en Manizales qué vive el candidato y qué ve su equipo en cada paso. Las etiquetas «Pantalla real» son capturas y videos de ContratAndo; «Recreación» son simulaciones con datos de ejemplo.">
   <img class="wm" src="img/wordmark-white.svg" alt="ContratAndo">
   <div class="col" style="max-width:760px;gap:20px">
-    <span class="kick">Propuesta para MetLife Colombia</span>
+    <span class="kick">Propuesta para Lina Ospina · MetLife Colombia</span>
     <h1>Consultores en Protección, <span style="color:var(--lime)">de la pauta a la entrevista</span></h1>
     <p class="lead" style="font-size:21px">El recorrido completo de un candidato en ContratAndo: desde que ve el anuncio hasta que su resultado de prueba llega a la ficha que revisa su gerente.</p>
   </div>
@@ -382,9 +407,9 @@ table.map2 { border-collapse: collapse; width: 100%; font-size: 15px; background
 </section>
 
 <!-- 11 PDA -->
-<section class="s" id="pda" data-notes="Si MetLife quiere conservar el PDA porque ya tiene su perfil calibrado, la opción 1 funciona desde el primer día. Que el resultado del PDA vuelva solo a ContratAndo requiere acceso a su API con la cuenta de MetLife y un desarrollo nuestro: lo evaluamos con ellos. La opción 2 no depende de nadie más.">
-  <span class="kick">Su PDA o nuestra prueba</span>
-  <h2>Ustedes eligen <span class="hl">qué prueba recibe el candidato</span></h2>
+<section class="s" id="pda" data-notes="En la propuesta, las plantillas de WhatsApp llevan los enlaces de MetLife, incluido el de su PDA: no tienen que cambiar la prueba que ya tienen calibrada. Nuestra prueba queda como alternativa por si más adelante quieren el informe dentro de ContratAndo. Que el resultado del PDA vuelva solo a ContratAndo requiere acceso a su API y un desarrollo nuestro: lo evaluamos con ellos.">
+  <span class="kick">Su PDA, sin cambiar nada</span>
+  <h2>El candidato apto recibe <span class="hl">el enlace de su PDA</span> por WhatsApp</h2>
   <div class="row" style="align-items:flex-start">
     <div class="col" style="flex:1.2">
       <table class="map2"><tr><th>Eje del PDA</th><th>Cómo lo leemos en ContratAndo</th></tr>
@@ -393,32 +418,71 @@ table.map2 { border-collapse: collapse; width: 100%; font-size: 15px; background
         <tr><td>Paciencia</td><td>Cooperación</td></tr>
         <tr><td>Norma</td><td>Responsabilidad</td></tr>
         <tr><td>Autocontrol</td><td>Estabilidad emocional</td></tr></table>
-      <p style="font-size:13px;color:var(--muted)">Correspondencia aproximada por rasgos: son pruebas distintas.</p>
+      <p style="font-size:13px;color:var(--muted)">Correspondencia aproximada por rasgos, por si algún día quieren comparar: son pruebas distintas.</p>
     </div>
     <div class="col" style="flex:1">
-      <div class="opt2"><span class="num">OPCIÓN 1</span><h3>Seguir con su PDA</h3><p>La plantilla lleva el enlace de su cuenta de PDA. El resultado se consulta allá y se anota en la ficha.</p></div>
-      <div class="opt2 b"><span class="num">OPCIÓN 2</span><h3>Nuestra prueba equivalente</h3><p>Informe automático en la ficha, comparativo entre candidatos y paso de etapa por puntaje, sin salir de ContratAndo.</p></div>
+      <div class="opt2 b"><span class="num">INCLUIDO EN LA PROPUESTA</span><h3>Su PDA y sus enlaces</h3><p>Las plantillas para candidatos aptos llevan los enlaces que MetLife defina, incluido el de su prueba PDA. El resultado se consulta en su cuenta de PDA y se anota en la ficha.</p></div>
+      <div class="opt2"><span class="num">ALTERNATIVA</span><h3>Nuestra prueba equivalente</h3><p>Informe automático en la ficha, comparativo entre candidatos y paso de etapa por puntaje, sin salir de ContratAndo.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 12 Cierre -->
-<section class="s vio" data-notes="Cerrar pidiendo dos decisiones: ¿usamos su PDA o nuestra prueba? y ¿con qué volumen mensual de consultores arrancamos en Manizales? Ofrecer la demo en vivo sobre la vacante ya configurada.">
+<!-- 12 Servicio -->
+<section class="s" id="servicio" data-notes="Aquí empieza la propuesta. Todo esto queda configurado para el perfil de Consultor(a) en Protección con los requisitos que MetLife publica. Recalcar: el equipo de MetLife solo entrevista y decide; lo repetitivo lo hace ContratAndo.">
+  <span class="kick">La propuesta · Qué incluye</span>
+  <h2>El servicio de ContratAndo para <span class="hl">Consultor(a) en Protección</span></h2>
+  <div class="incl">
+    <div class="inc"><span class="ic">01</span><h3>Vacante con su perfil</h3><p>Formulario con los requisitos de MetLife: estudios, un año de experiencia continua, Manizales, disponibilidad presencial e ingreso variable. Hoja de vida obligatoria.</p></div>
+    <div class="inc"><span class="ic">02</span><h3>Atracción en Manizales</h3><p>Enlace de postulación propio y anuncios en Instagram y Facebook para llegar a perfiles comerciales que no están en los portales.</p></div>
+    <div class="inc"><span class="ic">03</span><h3>Filtro automático</h3><p>Reglas que separan a quien cumple de quien no, al instante y con el mismo criterio para todos. Los demás quedan en su base.</p></div>
+    <div class="inc key"><span class="ic">04</span><h3>WhatsApp con sus enlaces</h3><p>Plantillas automáticas: a quien llega, para completar la postulación; a los aptos, los enlaces de MetLife, incluido el de su prueba psicométrica.</p></div>
+    <div class="inc"><span class="ic">05</span><h3>Asistente de texto</h3><p>Alex resuelve dudas a cualquier hora con la información de la vacante y pasa a una persona lo que no sabe.</p></div>
+    <div class="inc"><span class="ic">06</span><h3>Tablero y ficha</h3><p>Cada candidato con su fuente, respuestas, hoja de vida, conversación e historial, listo para la entrevista con el gerente.</p></div>
+  </div>
+</section>
+
+<!-- 13 Inversión -->
+<section class="s" id="inversion" data-notes="Dos cobros y nada más: el setup de la vacante, una sola vez, y el 25 % del salario básico por cada persona que MetLife contrate. Si no contratan a nadie, solo pagan el setup. Use la calculadora con el volumen que le digan: mueva la cantidad de consultores y, si el básico no es el mínimo, cámbielo.">
+  <span class="kick">La propuesta · Inversión</span>
+  <h2>Pagan el setup una vez, y el resto <span class="hl">solo cuando contratan</span></h2>
+  <div class="row" style="align-items:stretch;gap:28px">
+    <div class="col" style="flex:1;gap:14px">
+      <div class="price"><span class="lbl">Setup de la vacante</span><span class="amt num">$500.000</span><span class="sub">Pago único por vacante. Incluye la configuración completa del servicio.</span></div>
+      <div class="price key"><span class="lbl">Por cada persona contratada</span><span class="amt num">25 %<small> del salario básico</small></span><span class="sub">Se cobra una sola vez, cuando la persona es contratada. Ejemplo con el salario mínimo de 2026 ($1.750.905): <b>$437.726</b> por contratado.</span></div>
+      <p class="fine">Valores en pesos colombianos. El 25 % se calcula sobre el salario básico mensual del contrato, sin comisiones ni auxilio de transporte. Los cobros de Meta por los mensajes de WhatsApp los paga MetLife directamente a Meta. Propuesta válida por 30 días.</p>
+    </div>
+    <div class="calc">
+      <h3>Calcule su inversión</h3>
+      <label class="fld2"><span>Consultores contratados</span><div class="rng"><input type="range" id="cN" min="1" max="30" value="5"><b class="num" id="cNv">5</b></div></label>
+      <label class="fld2"><span>Salario básico mensual (COP)</span><input type="text" inputmode="numeric" id="cS" value="1.750.905"></label>
+      <div class="lines">
+        <div><span>Setup de la vacante</span><b class="num">$500.000</b></div>
+        <div><span id="cLbl">5 contratados × $437.726</span><b class="num" id="cFee">$2.188.631</b></div>
+        <div class="tot"><span>Total</span><b class="num" id="cTot">$2.688.631</b></div>
+        <div class="per"><span>Costo por contratado</span><b class="num" id="cPer">$537.726</b></div>
+      </div>
+      <p class="fine" style="margin-top:auto">Si no contratan a nadie, solo pagan el setup.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 Cierre -->
+<section class="s vio" data-notes="Cerrar pidiendo dos datos para arrancar: los enlaces de MetLife que van en las plantillas (portal y PDA) y cuántos consultores necesitan al mes en Manizales. Con la aprobación y el setup, en pocos días la vacante queda publicada. Ofrecer la demo en vivo sobre la vacante ya configurada.">
   <img class="wm" src="img/wordmark-white.svg" alt="ContratAndo">
   <div class="row" style="gap:56px">
     <div class="col" style="flex:1.1;gap:18px">
-      <span class="kick">Siguiente paso</span>
-      <h1 style="font-size:58px">Probémoslo con su vacante de Manizales</h1>
-      <p class="lead">La vacante de Consultor(a) en Protección ya está configurada en ContratAndo: requisitos, reglas, pruebas y asistente.</p>
+      <span class="kick">Cómo arrancamos</span>
+      <h1 style="font-size:56px">Su vacante de Manizales ya está lista para probarse</h1>
+      <p class="lead">Consultor(a) en Protección ya está configurada en ContratAndo: requisitos, reglas, plantillas y asistente. Solo faltan sus enlaces.</p>
     </div>
     <div class="pilot" style="flex:1">
-      <div class="pil"><p class="k">ELEGIR</p><p>Su PDA o nuestra prueba equivalente.</p></div>
-      <div class="pil"><p class="k">AJUSTAR</p><p>Requisitos, textos y puntaje mínimo con su equipo.</p></div>
-      <div class="pil"><p class="k">ARRANCAR</p><p>Pauta en Manizales y candidatos llegando al tablero.</p></div>
-      <div class="pil"><p class="k">DECIDIR</p><p>Revisamos resultados juntos y definimos si escalar.</p></div>
+      <div class="pil"><p class="k">1 · APROBAR</p><p>Aprueban la propuesta y se paga el setup de la vacante.</p></div>
+      <div class="pil"><p class="k">2 · AJUSTAR</p><p>Nos comparten sus enlaces, incluido el del PDA, y Meta aprueba las plantillas.</p></div>
+      <div class="pil"><p class="k">3 · PUBLICAR</p><p>Anuncios en Manizales y candidatos llegando al tablero.</p></div>
+      <div class="pil"><p class="k">4 · CONTRATAR</p><p>Ustedes entrevistan y deciden; pagan solo por quien contratan.</p></div>
     </div>
   </div>
-  <p style="font-size:13px;color:#EEEBFF">ContratAndo by DesarrollAndo · Meta Business Partner · «Pantalla real»: capturas y videos de ContratAndo con vacantes de ejemplo · «Recreación»: simulaciones con datos de ejemplo</p>
+  <p style="font-size:13px;color:#EEEBFF">ContratAndo by DesarrollAndo · Meta Business Partner · Más de 100 marcas y empresas confían en nosotros · «Pantalla real»: capturas y videos de ContratAndo con vacantes de ejemplo · «Recreación»: simulaciones con datos de ejemplo</p>
 </section>
 
 </div></div>
@@ -582,6 +646,25 @@ function evRender() {
   p.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => { b.classList.add('sel'); setTimeout(() => { evI++; evRender(); }, 350); }));
 }
 evRender();
+
+
+/* ---- calculadora de inversión ---- */
+const fmt = v => '$' + Math.round(v).toLocaleString('es-CO');
+function calc() {
+  const n = +document.getElementById('cN').value;
+  const sal = +(document.getElementById('cS').value.replace(/\D/g, '')) || 0;
+  const fee = sal * 0.25, tot = 500000 + n * fee;
+  document.getElementById('cNv').textContent = n;
+  document.getElementById('cLbl').textContent = n + (n === 1 ? ' contratado × ' : ' contratados × ') + fmt(fee);
+  document.getElementById('cFee').textContent = fmt(n * fee);
+  document.getElementById('cTot').textContent = fmt(tot);
+  document.getElementById('cPer').textContent = fmt(tot / n);
+}
+document.getElementById('cN').addEventListener('input', calc);
+const cS = document.getElementById('cS');
+cS.addEventListener('input', calc);
+cS.addEventListener('blur', () => { const v = +(cS.value.replace(/\D/g, '')) || 0; cS.value = v.toLocaleString('es-CO'); calc(); });
+calc();
 
 go(Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
 </script>
